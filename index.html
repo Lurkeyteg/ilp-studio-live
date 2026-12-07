@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILP Studio — Policy Projection</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Six linked-policy plans projected year by year: bonuses, charges, surrender values and dividends, out to age 100.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ILP Studio — Policy Projection">
+<meta property="og:description" content="Six linked-policy plans, projected year by year — bonuses, charges, surrender values and dividends, out to age 100.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ILP Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1419'/%3E%3Cpath d='M6 24 L13 17 L18 20 L26 9' fill='none' stroke='%237fa8c2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0f1419;--panel:#161d27;--panel2:#1c2533;--line:#26303f;--txt:#e7edf4;--muted:#8a97a8;
+  --accent:#7fa8c2;--accent2:#9fc2d8;--onaccent:#0f1419;--up:#16c784;--down:#ea3943;
+  --gold:#ffd34d;--chip:#222c3a;--hover:#202a3a;--twin1:#8fd3c7;--twin2:#e2a0f0;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:14px;--rs:9px;color-scheme:dark;
+  --glow:radial-gradient(900px 420px at 15% -12%,rgba(127,168,194,.13),transparent 62%),radial-gradient(700px 380px at 92% 0%,rgba(143,211,199,.07),transparent 60%);
+}
+:root[data-theme="light"]{
+  --bg:#f4f6f9;--panel:#ffffff;--panel2:#eef2f7;--line:#dde3ea;--txt:#16202c;--muted:#5b6776;
+  --accent:#3e6076;--accent2:#34566b;--onaccent:#fff;--up:#0e9f6e;--down:#d62839;--gold:#b07d12;
+  --chip:#eef2f7;--hover:#eef2f7;--twin1:#1f8a7a;--twin2:#8a3fa0;color-scheme:light;
+  --glow:radial-gradient(900px 420px at 15% -12%,rgba(62,96,118,.10),transparent 62%),radial-gradient(700px 380px at 92% 0%,rgba(31,138,122,.06),transparent 60%);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:var(--glow);background-repeat:no-repeat;color:var(--txt);
+  font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:13px 22px;
+  border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex-wrap:nowrap}
+.brand{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.brand b{font-size:15px;font-weight:750;letter-spacing:-.2px}
+.brand span{font-size:11.5px;color:var(--muted)}
+.sp{flex:1}
+.tbtn{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:8px;
+  padding:7px 11px;font-size:12.5px;line-height:1;cursor:pointer;font-family:inherit;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;transition:.14s}
+.tbtn:hover{color:var(--txt);border-color:var(--accent)}
+.tbtn.on{color:var(--txt);border-color:var(--accent);background:var(--panel2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--chip);color:var(--muted);white-space:nowrap}
+.pill.warn{background:#241a1d;border-color:#46232b;color:#ffb3bf}
+.pill.ok{color:var(--up);border-color:color-mix(in srgb,var(--up) 35%,var(--line))}
+:root[data-theme="light"] .pill.warn{background:#fdeef0;border-color:#f3c6cc;color:#8a1f2a}
+
+@media(max-width:720px){
+  .top{padding:11px 14px;gap:7px}
+  .brand span{display:none}
+  .brand b{font-size:14px}
+  #themeBtn span{display:none}
+  #themeBtn{padding:7px 9px}
+  .pill{font-size:10px;padding:3px 7px}
+  .wrap{padding:0 14px}
+  .hero{padding:26px 0 12px}
+  .hero h1{font-size:26px}
+  .rail{grid-template-columns:1fr 1fr;gap:8px}
+  .pcard{padding:11px}
+  .pcard .mt,.pcard .mn{font-size:10.5px}
+  .kppi,.kpi{padding:11px}
+  .kpi .v{font-size:18px}
+  .bar{grid-template-columns:92px 1fr 80px;font-size:11px}
+  .mrow .mk{flex:0 0 104px;font-size:11.5px}
+}
+/* ---------- hero ---------- */
+.hero{padding:38px 0 18px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-1.1px;font-weight:760}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero p{margin:0;max-width:720px;color:var(--muted);font-size:14px}
+.hero .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- plan rail ---------- */
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px;margin:22px 0 26px}
+.pcard{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:13px 14px;cursor:pointer;font-family:inherit;color:inherit;
+  transition:.16s;overflow:hidden}
+.pcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pcard.on{border-color:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 10px 30px -12px rgba(0,0,0,.5)}
+.pcard .nm{font-size:13.5px;font-weight:700;letter-spacing:-.2px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pcard .nm small{font-size:10.5px;font-weight:600;color:var(--accent);background:var(--chip);border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+.pcard .mt{font-size:11.5px;color:var(--muted);margin-top:5px}
+.pcard .mn{font-size:11px;color:var(--muted);margin-top:2px;opacity:.85}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:326px 1fr;gap:18px;align-items:start}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card + .card{margin-top:14px}
+.ctitle{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px}
+.side{position:sticky;top:74px}
+.side.tall{position:static}
+@media(max-width:940px){.side{position:static}}
+
+/* ---------- fields ---------- */
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;
+  color:var(--muted);margin-bottom:6px;gap:8px}
+.field label b{color:var(--txt);font-weight:650}
+.inp{display:flex;align-items:center;gap:0;background:var(--panel2);border:1px solid var(--line);
+  border-radius:var(--rs);overflow:hidden;transition:.14s}
+.inp:focus-within{border-color:var(--accent)}
+.inp .pfx{padding:0 0 0 10px;color:var(--muted);font-size:12px}
+.inp input{flex:1;min-width:0;background:none;border:0;color:var(--txt);font-family:inherit;font-size:13.5px;
+  padding:9px 10px;font-variant-numeric:tabular-nums;outline:none;width:100%}
+.inp .sfx{padding:0 10px 0 0;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.inp input:disabled{opacity:.55;cursor:not-allowed}
+input[type=range]{-webkit-appearance:none;width:100%;height:22px;background:transparent;margin:2px 0 0}
+input[type=range]:disabled{opacity:.4;cursor:not-allowed}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);margin-top:-5px;border:2px solid var(--panel);cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;
+  border-top:1px solid var(--line);font-size:12.5px}
+.sw small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.tog{position:relative;width:36px;height:20px;border-radius:12px;background:var(--line);border:0;cursor:pointer;
+  flex:0 0 auto;transition:.16s}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
+  background:var(--muted);transition:.16s}
+.tog.on{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.tog.on::after{left:18px;background:var(--txt)}
+.hint{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.hint.warn{color:var(--down)}
+
+/* top-ups */
+.tu{display:flex;gap:6px;margin-top:6px}
+.tu .inp{flex:1}
+.tu input{padding:7px 8px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chipx{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 6px 3px 9px;border-radius:999px;
+  background:var(--chip);border:1px solid var(--line);color:var(--txt);font-variant-numeric:tabular-nums}
+.chipx button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;padding:0 2px}
+.chipx button:hover{color:var(--down)}
+
+.sel{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+  border-radius:var(--rs);padding:9px 10px;font-family:inherit;font-size:13px;outline:none;cursor:pointer}
+.sel:focus{border-color:var(--accent)}
+.seg{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:8px}
+.seg button{flex:1;background:none;border:0;color:var(--muted);font-family:inherit;font-size:12px;
+  padding:6px 8px;border-radius:999px;cursor:pointer;transition:.14s}
+.seg button.on{background:var(--panel);color:var(--txt);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.divk{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;
+  border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.divk:first-child{border-top:0}
+.divk span:first-child{color:var(--muted)}
+/* ---------- kpis ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;position:relative;overflow:hidden}
+.kpi .k{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi .v{font-size:21px;font-weight:720;letter-spacing:-.6px;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--muted);margin-top:3px}
+.kpi.hero-k{background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 14%,var(--panel)),var(--panel));
+  border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.kpi.hero-k .v{color:var(--accent2);font-size:25px}
+.up{color:var(--up)}.down{color:var(--down)}.gold{color:var(--gold)}
+
+/* ---------- chart ---------- */
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.chartbox{position:relative;margin-top:6px}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--tipbg,#0b0f15f2);border:1px solid var(--line);
+  border-radius:10px;padding:9px 11px;font-size:11.5px;min-width:158px;opacity:0;transform:translate(-50%,-118%);
+  transition:opacity .1s;z-index:20;box-shadow:0 14px 34px rgba(0,0,0,.45);color:var(--txt)}
+:root[data-theme="light"] .tip{background:#fffffff5}
+.tip b{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-bottom:5px;letter-spacing:.4px;text-transform:uppercase}
+.tip .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums;padding:1px 0}
+.tip .r span:first-child{color:var(--muted)}
+
+/* ---------- table ---------- */
+.tbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tbar .lbl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.colchips{display:flex;gap:5px;flex-wrap:wrap}
+.cc{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px dashed var(--line);background:transparent;
+  color:var(--muted);cursor:pointer;font-family:inherit;transition:.12s}
+.cc:hover{border-color:var(--accent);color:var(--txt)}
+.cc.on{border-style:solid;background:var(--chip);color:var(--txt);border-color:var(--line)}
+.scroll{overflow:auto;max-height:470px;border:1px solid var(--line);border-radius:var(--rs)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
+th{position:sticky;top:0;z-index:3;background:var(--panel2);color:var(--muted);font-weight:650;font-size:10.5px;
+  letter-spacing:.4px;text-transform:uppercase;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);
+  white-space:nowrap;cursor:default}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:2}
+th:first-child{background:var(--panel2)}
+td{padding:7px 10px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--txt)}
+tbody tr:hover td{background:var(--hover)}
+tbody tr:hover td:first-child{background:var(--hover)}
+tbody tr.hl td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.neg{color:var(--down)}.pos{color:var(--up)}
+td.mut{color:var(--muted)}
+
+.wbtbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.wbtbl th{position:static;background:transparent;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--muted);font-weight:650;padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);
+  cursor:default;white-space:nowrap}
+.wbtbl th:first-child{text-align:left}
+.wbtbl td{padding:7px 8px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);
+  position:static;background:none;white-space:nowrap}
+.wbtbl td:first-child{text-align:left;color:var(--muted)}
+.wbtbl tr.hit td{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--txt);font-weight:650}
+.wbtbl tr.hit td:first-child{color:var(--accent2)}
+.wbtbl tr.dim td{opacity:.55}
+.wbtbl .tot{color:var(--muted);font-weight:400}
+.nexttier{margin-top:10px;font-size:12px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--panel2);line-height:1.5}
+.nexttier b{color:var(--accent2)}
+.wbimg{width:100%;border:1px solid var(--line);border-radius:9px;margin-top:10px;background:#fff;display:block}
+.bul{display:flex;gap:8px;font-size:12px;line-height:1.5;padding:5px 0;color:var(--txt)}
+.bul .bk{color:var(--up);font-size:11px;flex:0 0 auto;margin-top:1px}
+.bul + .bul{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+/* ---------- method / compare ---------- */
+.mrow{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
+.mrow:first-of-type{border-top:0}
+.mrow .mk{color:var(--muted);flex:0 0 138px}
+.mrow .mv{flex:1}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none;display:flex;align-items:center;gap:7px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";font-size:10px;color:var(--accent)}
+details[open] summary::before{content:"▾"}
+pre.notes{white-space:pre-wrap;font-family:inherit;font-size:11.5px;color:var(--muted);line-height:1.6;
+  background:var(--panel2);border:1px solid var(--line);border-radius:var(--rs);padding:11px;margin:10px 0 0}
+.bars{display:grid;gap:9px;margin-top:4px}
+.bar{display:grid;grid-template-columns:112px 1fr 92px;gap:10px;align-items:center;font-size:11.5px}
+.bar .bt{color:var(--muted)}
+.bar .track{display:block;height:9px;border-radius:5px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.bar .fill{display:block;height:100%;border-radius:5px;min-width:2px}
+.bar .bv{text-align:right;font-variant-numeric:tabular-nums}
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+.tabs{display:inline-flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12px;padding:6px 13px;
+  border-radius:999px;cursor:pointer;transition:.14s}
+.tabs button.on{background:var(--panel);color:var(--txt);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+
+/* ---------- per-plan config: save state ---------- */
+.tbtn:disabled{opacity:.4;cursor:default}
+.tbtn:disabled:hover{color:var(--muted);border-color:var(--line)}
+.tbtn.primary{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--txt);
+  background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.pcard .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+.cfgbar{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.cfgbar .tbtn{font-size:11.5px;padding:6px 9px}
+
+/* ---------- export panel ---------- */
+.xwrap{position:relative}
+.xpanel{position:absolute;right:0;top:calc(100% + 9px);width:334px;max-width:calc(100vw - 26px);
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;
+  box-shadow:0 18px 45px rgba(0,0,0,.45);z-index:95;display:none;text-align:left}
+.xpanel.open{display:block}
+.xpanel h4{margin:0 0 4px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.xpanel .xsub{font-size:11px;color:var(--muted);margin:0 0 9px;line-height:1.45}
+.xlist{display:grid;gap:1px;max-height:250px;overflow:auto;margin:4px 0 9px}
+.xrow{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:7px;cursor:pointer;font-size:12.5px}
+.xrow:hover{background:var(--hover)}
+.xrow input{accent-color:var(--accent);width:14px;height:14px;margin:0;flex:0 0 auto;cursor:pointer}
+.xrow .xn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xrow .xt{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.xrow .xd{font-size:9.5px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));
+  border-radius:999px;padding:1px 5px;white-space:nowrap}
+.xacts{display:flex;gap:6px;margin-bottom:9px}
+.xacts button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  font-family:inherit;font-size:10.5px;padding:3px 8px;cursor:pointer}
+.xacts button:hover{color:var(--txt);border-color:var(--accent)}
+.xwarn{font-size:11px;line-height:1.5;color:var(--gold);margin:0 0 9px;display:none}
+.xwarn.show{display:block}
+.xseg{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 7px}
+.xseg button{flex:1;background:none;border:0;color:var(--muted);font-family:inherit;font-size:11px;
+  padding:5px 6px;border-radius:999px;cursor:pointer;transition:.14s}
+.xseg button.on{background:var(--panel);color:var(--txt);box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.xhint{font-size:10.5px;color:var(--muted);line-height:1.45;margin:0 0 10px}
+.xbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xbtns .tbtn{justify-content:center;padding:9px 8px;font-size:12px}
+:root[data-theme="light"] .xpanel{box-shadow:0 18px 45px rgba(20,35,50,.2)}
+:root[data-theme="light"] .xrow .xd{color:#8a6410;border-color:#e3cf9a}
+
+/* ---------- print report ---------- */
+#printRoot{display:none}
+@media print{
+  @page{margin:13mm}
+  html,body{background:#fff !important}
+  body>*{display:none !important}
+  #printRoot{display:block !important;color:#111;background:#fff}
+  .rep{font-family:var(--font);color:#111;font-size:11px;line-height:1.45;page-break-after:always}
+  .rep:last-child{page-break-after:auto}
+  .rep h1{font-size:19px;margin:0 0 2px;letter-spacing:-.3px}
+  .rep .rsub{font-size:11px;color:#555;margin:0 0 12px}
+  .rep h2{font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;color:#555;
+    border-bottom:1px solid #b9b9b9;padding-bottom:3px;margin:13px 0 6px}
+  .rep table{width:100%;border-collapse:collapse;font-size:9.5px}
+  .rep th,.rep td{border:1px solid #c8c8c8;padding:3px 5px;text-align:right;white-space:nowrap;color:#111}
+  .rep th{background:#f0f0f0;font-size:8.5px;letter-spacing:.3px;text-transform:uppercase;color:#333}
+  .rep th:first-child,.rep td:first-child{text-align:left}
+  .rep .kv{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .rep .kvr{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e4e4e4;
+    padding:2.5px 0;font-size:10.5px;break-inside:avoid}
+  .rep .kvr span:first-child{color:#555}
+  .rep .kvr b{font-weight:650;text-align:right}
+  .rep .note{font-size:9.5px;color:#666;line-height:1.5;margin-top:10px}
+  .rep .warnline{font-size:10px;color:#8a1f2a;font-weight:650;margin:6px 0 0}
+  .rep .mrow{display:flex;gap:10px;padding:3px 0;border-top:1px solid #e4e4e4;font-size:10.5px}
+  .rep .mrow:first-of-type{border-top:0}
+  .rep .mk{flex:0 0 118px;color:#555}
+  .rep .mv{flex:1}
+  .rep .bul{display:flex;gap:7px;font-size:10.5px;padding:2.5px 0;border-top:1px solid #eee}
+  .rep .bul:first-child{border-top:0}
+  .rep .bk{color:#0e9f6e;flex:0 0 auto}
+}
+
+/* page-view export: the app page itself, in the theme it is viewed in */
+.rep-page{display:none}
+@media print{
+  .rep-page{display:block;page-break-after:always;font-family:var(--font);color:var(--txt);
+    background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:1mm 0 4mm}
+  .rep-page:last-child{page-break-after:auto}
+  .rep-page .pv-head{display:flex;align-items:baseline;gap:9px;border-bottom:1px solid var(--line);
+    padding:0 0 7px;margin:0 0 7px;flex-wrap:wrap}
+  .rep-page .pv-head b{font-size:15px;font-weight:750;letter-spacing:-.2px}
+  .rep-page .pv-head .pv-sub{font-size:11px;color:var(--muted)}
+  .rep-page .pv-head .pv-plan{margin-left:auto;font-size:13px;font-weight:650}
+  .rep-page .pv-meta{font-size:10.5px;color:var(--muted);margin:0 0 8px}
+  .rep-page .card{margin-top:9px;padding:12px;border-radius:12px}
+  .rep-page .ctitle{font-size:9px;margin-bottom:8px}
+  .rep-page .kpis{gap:7px}
+  .rep-page .kpi{padding:9px 10px}
+  .rep-page .kpi .k{font-size:8.5px}
+  .rep-page .kpi .v{font-size:16px}
+  .rep-page .kpi.hero-k .v{font-size:19px}
+  .rep-page .kpi .s{font-size:9.5px}
+  .rep-page .chartbox svg{height:220px !important}
+  .rep-page .scroll{max-height:none;overflow:visible;border:0;border-radius:0}
+  .rep-page .colchips{display:none}
+  .rep-page th,.rep-page td{position:static;font-size:9px;padding:3.5px 6px}
+  .rep-page th:first-child,.rep-page td:first-child{position:static}
+  .rep-page .bar{grid-template-columns:96px 1fr 76px;font-size:10px}
+  .rep-page .bul{font-size:10.5px;padding:3px 0}
+  .rep-page .mrow{font-size:10.5px;padding:2.5px 0}
+  .rep-page .mrow .mk{flex-basis:112px}
+  .rep-page .wbtbl{font-size:9.5px}
+  .rep-page .hint,.rep-page details{display:none}
+  .rep-page .pill{font-size:9px}
+}
+@media(max-width:720px){
+  #savePill{display:none}
+  #exportBtn span{display:none}
+  #exportBtn{padding:7px 9px}
+  #defaultBtn span{display:none}
+  #defaultBtn{padding:7px 9px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><b>ILP Studio</b><span>policy projection</span></div>
+  <div class="sp"></div>
+  <span class="pill" id="parity">parity: checking…</span>
+  <span class="pill" id="savePill" title="Whether this plan's settings are saved in this browser">defaults</span>
+  <button class="tbtn" id="saveBtn" title="Save this plan's settings in this browser (survives a reload)" disabled>Save</button>
+  <div class="xwrap">
+    <button class="tbtn" id="exportBtn" aria-expanded="false" title="Export one or more plans">⇩ <span>Export</span></button>
+    <div class="xpanel" id="exportPanel" role="dialog" aria-label="Export plans">
+      <h4>Export plans</h4>
+      <p class="xsub">Uses each plan's <b>saved</b> configuration. Tick one, several or all.</p>
+      <div class="xacts"><button type="button" id="xAll">Select all</button><button type="button" id="xNone">Clear</button></div>
+      <div class="xlist" id="xlist"></div>
+      <p class="xwarn" id="xwarn"></p>
+      <div class="xseg" id="xseg">
+        <button type="button" data-style="page" class="on">Page view</button>
+        <button type="button" data-style="report">Table report</button>
+      </div>
+      <p class="xhint">Page view prints the page itself — KPIs, chart and cards, in the theme you are viewing. Table report is the light, print-friendly pack with inputs, summary and every column. If your print dialog strips colours, tick “Background graphics”.</p>
+      <div class="xbtns">
+        <button class="tbtn primary" id="xPrint" type="button">Print / PDF</button>
+        <button class="tbtn" id="xCsv" type="button">Download CSV</button>
+      </div>
+    </div>
+  </div>
+  <button class="tbtn" id="defaultBtn" title="Put every plan back to its default settings and clear what is saved">↺ <span>Default</span></button>
+  <button class="tbtn" id="themeBtn" title="Toggle theme">☀︎ <span>Theme</span></button>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Six plans, <em>one honest projection</em>.</h1>
+    <p>A live rebuild of the “Full ILP calculator” spreadsheet — every welcome bonus, special bonus,
+       performance credit, supplementary charge and surrender penalty modelled year by year, out to age 100.</p>
+    <div class="row">
+      <span class="pill warn">⚠ Reference only, not advice</span>
+      <span class="pill">Figures in S$</span>
+      <span class="pill" id="assumpPill">—</span>
+    </div>
+  </div>
+
+  <div class="rail" id="rail"></div>
+
+  <div class="grid">
+    <!-- ============ controls ============ -->
+    <div class="side">
+      <div class="card">
+        <p class="ctitle">Plan inputs</p>
+
+        <div class="field">
+          <label>Annual premium <b id="premNote"></b></label>
+          <div class="inp"><span class="pfx">S$</span><input id="premium" type="number" step="100" min="0"><span class="sfx">/ year</span></div>
+          <input id="premRange" type="range" min="0" max="200000" step="1000">
+          <div class="hint" id="premHint"></div>
+        </div>
+
+        <div class="field" id="easyPayField" style="display:none">
+          <label>Premium paid by</label>
+          <div class="seg" id="easyPaySeg">
+            <button data-pay="cash" class="on">Cash / SRS</button>
+            <button data-pay="cpf">CPF OA</button>
+          </div>
+          <div class="hint" id="easyPayHint"></div>
+        </div>
+
+        <div class="field">
+          <label>Premiums paid for <b id="payNote"></b></label>
+          <div class="inp"><input id="payYears" type="number" min="1" max="40" step="1"><span class="sfx">years</span></div>
+        </div>
+
+        <div class="field" id="rateField">
+          <label>Assumed return <b id="rateNote"></b></label>
+          <div class="inp"><input id="rate" type="number" min="-5" max="20" step="0.25"><span class="sfx">% p.a.</span></div>
+          <input id="rateRange" type="range" min="0" max="15" step="0.25">
+        </div>
+
+        <div class="field">
+          <label>Age now → project to</label>
+          <div class="tu">
+            <div class="inp"><input id="ageFrom" type="number" min="0" max="99" step="1"><span class="sfx">now</span></div>
+            <div class="inp"><input id="ageTo" type="number" min="1" max="100" step="1"><span class="sfx">to</span></div>
+          </div>
+          <div class="hint" id="yearNote"></div>
+        </div>
+
+        <div class="field" id="promoField">
+          <label>Extra welcome bonus <b id="promoNote"></b></label>
+          <div class="inp"><input id="promo" type="number" min="0" max="50" step="0.5"><span class="sfx">% of yr-1 premium</span></div>
+          <div class="hint">AIA promotion credit — applied once, on top of the standard welcome bonus.</div>
+        </div>
+
+        <div class="field" id="topupField">
+          <label>Ad-hoc top-up</label>
+          <div class="tu">
+            <div class="inp"><input id="tuYear" type="number" min="1" max="100" step="1" placeholder="year"></div>
+            <div class="inp"><span class="pfx">S$</span><input id="tuAmt" type="number" min="0" step="500" placeholder="amount"></div>
+            <button class="tbtn" id="tuAdd" style="padding:9px 11px">Add</button>
+          </div>
+          <div class="chips" id="tuList"></div>
+          <div class="hint" id="tuHint">Top-ups land in the account immediately.</div>
+          <div class="sw" id="regTopRow" style="display:none">
+            <div>Regular top-up<small>Every period, every policy year</small></div>
+            <button class="tog" id="regTopTog"></button>
+          </div>
+          <div id="regTopField" style="display:none">
+            <div class="tu" style="margin-top:6px">
+              <div class="inp"><span class="pfx">S$</span><input id="regTopAmt" type="number" min="0" step="100"></div>
+              <select id="regTopFreq" class="sel" style="flex:1;min-width:0">
+                <option value="12">a month</option>
+                <option value="4">a quarter</option>
+                <option value="2">every half-year</option>
+                <option value="1">a year</option>
+              </select>
+            </div>
+            <div class="hint" id="regTopHint"></div>
+          </div>
+        </div>
+
+        <div class="field" id="wdField">
+          <label>Ad-hoc withdrawal</label>
+          <div class="tu">
+            <div class="inp"><input id="wdYear" type="number" min="1" max="100" step="1" placeholder="year"></div>
+            <div class="inp"><span class="pfx">S$</span><input id="wdAmt" type="number" min="0" step="500" placeholder="amount"></div>
+            <button class="tbtn" id="wdAdd" style="padding:9px 11px">Add</button>
+          </div>
+          <div class="chips" id="wdList"></div>
+          <div class="hint">Taken at the end of the chosen policy year, after that year's growth and charges — capped at the value available.</div>
+          <div id="wdShort"></div>
+        </div>
+
+        <div class="sw" id="wdRegRow">
+          <div>Regular withdrawal<small>Fixed amount every year from a chosen year</small></div>
+          <button class="tog" id="wdRegTog"></button>
+        </div>
+        <div class="field" id="wdRegField" style="display:none;margin-top:10px">
+          <label>Amount <b id="wdRegNote"></b></label>
+          <div class="tu">
+            <div class="inp"><span class="pfx">S$</span><input id="wdRegAmt" type="number" min="1000" step="500"></div>
+            <div class="inp"><input id="wdRegFrom" type="number" min="1" max="100" step="1"><span class="sfx">from yr</span></div>
+            <div class="inp"><input id="wdRegTo" type="number" min="1" max="100" step="1"><span class="sfx">to yr</span></div>
+          </div>
+          <div class="hint" id="wdRegHint"></div>
+        </div>
+
+        <div class="field" id="divField">
+          <label>Dividends <b id="divFundNote"></b></label>
+          <select id="divFund" class="sel">
+            <option value="none">No dividend fund</option>
+            <option value="adv">AIA Global Adventurous Income</option>
+            <option value="dyn">AIA Global Dynamic Income</option>
+          </select>
+          <div class="tu" style="margin-top:6px">
+            <div class="inp"><input id="divYield" type="number" min="0" max="15" step="0.1"><span class="sfx">% p.a.</span></div>
+          </div>
+          <div id="divFromRow" style="margin-top:6px">
+            <div class="hint" style="margin:0 0 3px">Dividend fund starts in</div>
+            <select id="divFrom" class="sel"></select>
+          </div>
+          <div id="drawRow" style="margin-top:6px">
+            <div class="hint" style="margin:0 0 3px">Dividends</div>
+            <div class="tu">
+              <select id="divDraw" class="sel" style="flex:1.5;min-width:0"></select>
+              <select id="divDrawQ" class="sel" style="flex:1;min-width:0"></select>
+            </div>
+          </div>
+          <div class="hint" id="divHint"></div>
+        </div>
+        <div class="sw" id="exactRow">
+          <div>Sheet-exact model<small>Match the spreadsheet to the cent</small></div>
+          <button class="tog" id="exactTog"></button>
+        </div>
+        <div class="cfgbar">
+          <button class="tbtn" id="resetOne" type="button" title="Restore this plan's demo values and clear its saved settings">Reset this plan</button>
+        </div>
+        <div class="hint" id="cfgHint">Changes are kept per plan while the page stays open — <b>Save</b> stores this plan in the browser.</div>
+      </div>
+
+      <div class="card" id="protCard" style="display:none">
+        <p class="ctitle">Cover &amp; underwriting</p>
+        <div class="field">
+          <label>Insured amount <b id="iaNote"></b></label>
+          <div class="inp"><span class="pfx">S$</span><input id="insured" type="number" step="1000" min="0"></div>
+          <div class="hint">Death benefit (Max) pays the <b>higher</b> of this amount and the policy value. The illustration used 40× the annual premium.</div>
+        </div>
+        <div class="field">
+          <label>Life insured</label>
+          <select id="sex" class="sel">
+            <option value="0">Male</option>
+            <option value="1">Female</option>
+          </select>
+        </div>
+        <div class="sw">
+          <div>Smoker<small>Raises the protection charge</small></div>
+          <button class="tog" id="smokerTog"></button>
+        </div>
+        <div class="field">
+          <label>Premium frequency</label>
+          <select id="perYear" class="sel">
+            <option value="1">Annual</option>
+            <option value="2">Semi-annual</option>
+            <option value="4">Quarterly</option>
+            <option value="12">Monthly</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fund management charge <b id="amcNote"></b></label>
+          <div class="inp"><input id="amc" type="number" step="0.05" min="0" max="3"><span class="sfx">% p.a.</span></div>
+        </div>
+        <p class="ctitle" style="margin:16px 0 10px">Optional riders</p>
+        <div class="field">
+          <label>Total Disability Accelerator <b id="tpdNote"></b></label>
+          <div class="inp"><span class="pfx">S$</span><input id="tpdCover" type="number" step="10000" min="0"></div>
+          <div class="hint">Set to 0 to exclude. Cover runs to age 70.</div>
+        </div>
+        <div class="field">
+          <label>Lifetime Critical Cover <b id="lccNote"></b></label>
+          <div class="inp"><span class="pfx">S$</span><input id="lccCover" type="number" step="10000" min="0"></div>
+        </div>
+        <div class="field">
+          <label>Relapse Benefit <b id="relNote"></b></label>
+          <div class="inp"><span class="pfx">S$</span><input id="relCover" type="number" step="10000" min="0"></div>
+        </div>
+        <div class="hint" id="protHint"></div>
+      </div>
+
+      <div class="card">
+        <p class="ctitle">This plan pays</p>
+        <div id="planBullets"></div>
+      </div>
+    </div>
+
+    <!-- ============ results ============ -->
+    <div>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="chead">
+          <div>
+            <p class="ctitle" style="margin:0">Value over time</p>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Net value</span>
+            <span><i style="background:var(--gold)"></i>Before charges</span>
+            <span><i style="background:var(--muted)"></i>Money in (premiums)</span>
+          </div>
+        </div>
+        <div class="chartbox" id="chartbox"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="ctitle">Money in vs value out</div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="tbar">
+          <span class="lbl">Year by year</span>
+          <div class="sp"></div>
+          <div class="colchips" id="colchips"></div>
+        </div>
+        <div class="scroll"><table id="tbl"></table></div>
+        <div class="hint" style="margin-top:8px">Tap a column chip to show or hide it — the spreadsheet equivalent of hiding rows.</div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="ctitle">How this plan works</div>
+        <div id="method"></div>
+        <details id="notesBox"><summary>Original notes from the spreadsheet</summary><pre class="notes" id="origNotes"></pre></details>
+      </div>
+
+      <div class="card" style="margin-top:14px" id="bonusCard">
+        <div class="chead">
+          <p class="ctitle" style="margin:0">Welcome bonus tiers</p>
+          <span class="pill" id="wbPill"></span>
+        </div>
+        <div id="wbTable"></div>
+        <div id="wbNext"></div>
+        <details id="wbImgBox">
+          <summary>Original bonus table from the product sheet</summary>
+          <img class="wbimg" id="wbImg" alt="Welcome bonus table">
+        </details>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="chead"><p class="ctitle" style="margin:0">All six plans, same assumptions</p>
+          <span class="pill" id="cmpPill"></span></div>
+        <div class="scroll" style="max-height:none"><table id="cmp"></table></div>
+        <div class="hint" style="margin-top:8px">Each plan runs its own <b>saved configuration</b> — premium, term, top-ups and dividend settings — at the shared return rate and horizon. Plans without a saved configuration use the illustration premium.</div>
+      </div>
+
+      <div class="foot" id="foot"></div>
+    </div>
+  </div>
+</div>
+
+<div id="printRoot"></div>
+
+<script>
+/* ============================================================
+   PLAN DEFINITIONS — taken from the 'Full ILP calculator' sheet.
+   Every figure here is read off the sheet's formulas, not guessed.
+   ============================================================ */
+const PLANS = {
+  APA30:{name:"APA 3.0",term:"10-Pay",min:2400,pay:10,demo:12000,rate:8,funds:["none","dyn"],
+    wbBands:[{min:2400,max:4799,rates:{1:.05}},{min:4800,max:7199,rates:{1:.05,2:.08,3:.10}},{min:7200,max:11999,rates:{1:.10,2:.13,3:.15}},{min:12000,max:Infinity,rates:{1:.15,2:.18,3:.20}}],special:[[1,9,0],[10,20,.05],[21,999,.08]],
+    supp:.039,suppYears:10,invRate:0,invYears:[0,0],perf:0,topupFee:.05,
+    surrender:{1:1,2:1,3:.8,4:.7,5:.6,6:.5,7:.45,8:.35,9:.2,10:.05},
+    bullets:["Welcome bonus <b>5%–20% a year</b> by premium tier, years 1–3 (<b>15 / 18 / 20%</b> at S$12,000+)",
+             "Special bonus <b>5%</b> of annual premium years 10–20, <b>8%</b> from year 21",
+             "Supplementary charge <b>3.9% p.a.</b> for the first 10 years",
+             "No investment, performance bonus or dividends"],
+    notes:"Minimum For Policy is $2400 a year, there is no maximum, make so i can put any number beyond that as well\nThis Plan is payable for 10 years only, welcome bonuses are based on annualised premium (as shown above)\nSpecial Bonuses are 5% from years 10-20, and 8% from years 21 and beyond based on account value\nStretch the Plan to 100 years old as well\nThere is a supplementary charge of 3.9% per year on account value and only last 10 years\nRetuns figure should be changeable (Like 8% or 5% or wtv)\nReturns are calculated as 100% (Current Account value- Supplementary charge) X Rate of return = New Account Value\nInclude Surrender charges table as well, in the scenario i want to\nMake it so i can also put ad Hoc top at any point of the policy term, have the welcome bonuses all incorporated into the calculator itself, so once i key in the premium, it auto updates if possible\nAlso include a part for me to include additional welcome bonus like ad hoc due to AIA promotions \nAd hoc top ups are not subjected to any charges\nAlso make it possible to hide certian rows for easy viewing, like excel if possible"},
+
+  AWV10:{name:"AWV 1.0",term:"8-Pay",min:7800,pay:8,demo:12000,rate:8,
+    wbBands:[{min:7800,max:8999,rates:{1:.01,2:.03,3:.05,4:.07}},{min:9000,max:11999,rates:{1:.03,2:.04,3:.05,4:.07,5:.07}},{min:12000,max:Infinity,rates:{1:.03,2:.05,3:.07,4:.09,5:.11}}],special:[],
+    supp:.036,suppYears:10,invRate:.025,invYears:[9,12],perf:.003,topupFee:.03,
+    surrender:{1:.7,2:.65,3:.6,4:.55,5:.5,6:.4,7:.3,8:.2,9:.1,10:.05},
+    bullets:["Welcome bonus <b>1% → 11%</b> by premium tier, years 1–5 (<b>3 / 5 / 7 / 9 / 11%</b> at S$12,000+)",
+             "Investment bonus <b>2.5%</b> of premium, years 9–12",
+             "Performance bonus <b>0.3% p.a.</b> of policy value from year 9",
+             "Supplementary charge <b>3.6% p.a.</b> · can hold a dividend-paying fund"],
+    notes:"Minimum For Policy is $7800 a year, there is no maximum, make so i can put any number above it as well\nThis Plan is payable for 8 years only, welcome bonuses are based on annualised premium (as shown above)\nMake it also an option if i want to put more than 8 years, also another column for ad hoc top up that will add to the account value \nInvestment Bonuses are 2.5% from years 9-12 based on First year premium \nPerformace bonus of 0.3% per annum of policy value\nStretch the Plan to 100 years old as well\nThere is a supplementary charge of 3.6% per year on account value and only last 8 years\nRetuns figure should be changeable (Like 8% or 5% or wtv)\nReturns are calculated as 100% (Current Account value- Supplementary charge) X Rate of return = New Account Value\nInclude Surrender charges table as well, in the scenario i want to\nThis plan has access to dividends so make it an option to show the 7% dividends as i show here\nIf not receiveing dividends then make it an option to follow the rate of return as written below\nAlso include a part for me to include additional welcome bonus like ad hoc due to AIA promotions \nAd hoc top ups are not subjected to any charges\nAlso make it possible to hide certian rows for easy viewing, like excel if possible"},
+
+  PWV5:{name:"PWV 3.0",term:"5-Pay",min:18000,pay:5,demo:42000,rate:7,
+    wbBands:[{min:18000,max:23999,rates:{}},{min:24000,max:41999,rates:{1:.03}},{min:42000,max:Infinity,rates:{1:.03,2:.04,3:.05}}],special:[],
+    supp:.036,suppYears:7,invRate:.025,invYears:[8,11],perf:.004,topupFee:.03,
+    regTop:{1:18000,2:9000,4:4500,12:1500},
+    surrender:{1:.6,2:.6,3:.5,4:.4,5:.3,6:.2,7:.1},
+    bullets:["Welcome bonus <b>3 / 4 / 5%</b> — but <b>only from S$24,000</b> a year; below that there is none",
+             "Investment bonus <b>2.5%</b> of premium, years 8–11",
+             "Performance bonus <b>0.4% p.a.</b> of policy value from year 9",
+             "Supplementary charge <b>3.6% p.a.</b> · can hold a dividend-paying fund"],
+    notes:"Minimum For Policy is $18000 a year, there is no maximum, make so i can put any number above it as well\nThis Plan is payable for 5 years only, welcome bonuses are based on annualised premium (as shown above)\nMake it also an option if i want to put more than 5 years, also another column for ad hoc top up that will add to the account value \nInvestment Bonuses are 2.5% from years 8-11 based on First year premium \nPerformace bonus of 0.4% per annum of policy value\nStretch the Plan to 100 years old as well\nThere is a supplementary charge of 3.6% per year on account value and only last 8 years\nRetuns figure should be changeable (Like 8% or 5% or wtv)\nReturns are calculated as 100% (Current Account value- Supplementary charge) X Rate of return = New Account Value\nInclude Surrender charges table as well, in the scenario i want to\nThis plan has access to dividends so make it an option to show the 7% dividends as i show here\nIf not receiveing dividends then make it an option to follow the rate of return as written below\nAlso include a part for me to include additional welcome bonus like ad hoc due to AIA promotions \nAd hoc top ups are not subjected to any charges\nAlso make it possible to hide certian rows for easy viewing, like excel if possible"},
+
+  PWV2:{name:"PWV 3.0",term:"2-Pay",min:48000,pay:2,demo:138000,rate:7,
+    wbBands:[{min:48000,max:83999,rates:{}},{min:84000,max:137999,rates:{1:.02}},{min:138000,max:Infinity,rates:{1:.02,2:.03}}],special:[],
+    supp:.029,suppYears:7,invRate:.01,invYears:[8,11],perf:.004,topupFee:.03,
+    regTop:{1:48000,2:24000,4:12000,12:4000},
+    surrender:{1:.6},
+    bullets:["Welcome bonus <b>2 / 3%</b> — but <b>only from S$84,000</b> a year; below that there is none",
+             "Investment bonus <b>1%</b> of premium, years 8–11",
+             "Performance bonus <b>0.4% p.a.</b> of policy value from year 9",
+             "Supplementary charge <b>2.9% p.a.</b> · can hold a dividend-paying fund"],
+    notes:"Minimum For Policy is $48000 a year, there is no maximum, make so i can put any number above it as well\nThis Plan is payable for 2 years only, welcome bonuses are based on annualised premium (as shown above)\nMake it also an option if i want to put more than 5 years, also another column for ad hoc top up that will add to the account value \nInvestment Bonuses are 1% from years 8-11 based on First year premium \nPerformace bonus of 0.4% per annum of policy value\nStretch the Plan to 100 years old as well\nThere is a supplementary charge of 2.9% per year on account value and only last 7 years\nRetuns figure should be changeable (Like 8% or 5% or wtv)\nReturns are calculated as 100% (Current Account value- Supplementary charge) X Rate of return = New Account Value\nInclude Surrender charges table as well, in the scenario i want to\nThis plan has access to dividends so make it an option to show the 7% dividends as i show here\nIf not receiveing dividends then make it an option to follow the rate of return as written below\nAlso include a part for me to include additional welcome bonus like ad hoc due to AIA promotions \nAd hoc top ups are not subjected to any charges\nAlso make it possible to hide certian rows for easy viewing, like excel if possible"},
+
+  SRS1:{name:"PWV 3.0",term:"1-Pay SRS",min:15000,pay:1,demo:15000,rate:7,
+    wbBands:[],special:[],
+    supp:.029,suppYears:7,invRate:.005,invYears:[8,11],perf:.004,topupFee:.03,
+    surrender:{},
+    bullets:["<b>No welcome bonus</b> on this plan",
+             "Investment bonus <b>0.5%</b> of premium, years 8–11",
+             "Performance bonus <b>0.4% p.a.</b> of policy value from year 9",
+             "Supplementary charge <b>2.9% p.a.</b> · no surrender charge"],
+    notes:"Minimum For Policy is $15000 a year, there is no maximum, make so i can put any number above it as well\nThis Plan is payable for 1 years only, there are no welcome bonuses for this plan\nMake it also an option if i want to put more than 1 year, also another column for ad hoc top up that will add to the account value \nInvestment Bonuses are 0.5% from years 8-11 based on First year premium \nPerformace bonus of 0.4% per annum of policy value\nStretch the Plan to 100 years old as well\nThere is a supplementary charge of 2.9% per year on account value and only last 7 years\nRetuns figure should be changeable (Like 8% or 5% or wtv)\nReturns are calculated as 100% (Current Account value- Supplementary charge) X Rate of return = New Account Value\nInclude Surrender charges table as well, in the scenario i want to\nThis plan has access to dividends so make it an option to show the 7% dividends as i show here\nIf not receiveing dividends then make it an option to follow the rate of return as written below\nAlso include a part for me to include additional welcome bonus like ad hoc due to AIA promotions \nAlso make it possible to hide certian rows for easy viewing, like excel if possible"},
+
+  PLP2:{name:"Pro Lifetime Protector",term:"Protection ILP",min:0,pay:40,demo:3200,rate:4,funds:[],
+    demoInsured:300000,demoTpd:300000,demoLcc:100000,demoRel:100000,demoAmc:1.5,demoPerYear:1,demoFrom:26,demoTo:66,
+    wbBands:[],special:[],supp:0,suppYears:0,invRate:0,invYears:[0,0],perf:0,topupFee:.05,surrender:{1:.75,2:.5},
+    protection:true,pay:40,insuredFactor:40,
+    bullets:["<b>80% of the year-1 premium goes to charges, 20% buys units</b> — 100% is invested from year 5, 102% from year 10",
+             "Premium charge <b>80% / 55% / 50% / 8% / 0%</b> by policy year, then 2% bonus from year 10",
+             "Death cover <b>+ optional TPD, Lifetime Critical Cover and Relapse</b> riders, charged on the sum at risk",
+             "<b>$5/month</b> platform fee · fund management charge <b>1.00% p.a.</b> · surrender charge 75% then 50%",
+             "Top-ups carry a <b>5%</b> premium charge"],
+    notes:"Source: AIA Pro Lifetime Protector (II) Product Summary v2.0 (092024) §3–§5 and Appendix A, plus the Policy Illustration dated 12-Nov-2026. Death Benefit Option: Max = the higher of the Insured Amount and the policy value. Policy matures at age 100. Not modelled: rider benefit charges (Total Disability Accelerator, Lifetime Critical Cover) and the PowerUp Dollar Vitality bonus, because their charge schedules and credit mechanics are not in the supplied product summary."},
+
+  EASY:{name:"Invest Easy",term:"1-Pay",min:12000,pay:1,demo:15300,rate:8,funds:["none","dyn"],
+    wbBands:[],special:[],supp:0,suppYears:0,invRate:0,invYears:[0,0],perf:0,topupFee:.03,
+    regTop:{1:1000,2:500,4:300,12:300},
+    surrender:{},entryFee:.03,
+    bullets:["<b>No bonuses</b> of any kind",
+             "One-time charge of <b>3%</b> on the first premium — <b>waived when paid by CPF OA</b>",
+             "Top-ups carry a <b>3%</b> premium charge (cash/SRS)",
+             "No annual supplementary charge",
+             "<b>No surrender charge</b> — fully liquid from day one"],
+    notes:"Minimum For Policy is $15000 a year, there is no maximum, make so i can put any number above it as well\nThis Plan is payable for 1 years only, there are no welcome bonuses for this plan\nMake it also an option if i want to put more than 1 year, also another column for ad hoc top up that will add to the account value \nCompletely no bonuses at all\nStretch the Plan to 100 years old as well\nThere is a supplementary charge of 3% 1 time on first time premium\nRetuns figure should be changeable (Like 8% or 5% or wtv)\nReturns are calculated as 100% (Current Account value- Supplementary charge) X Rate of return = New Account Value\nInclude Surrender charges table as well, in the scenario i want to\nAlso include a part for me to include additional welcome bonus like ad hoc due to AIA promotions \nThere are no surrendar charges for this plan as well\nAlso make it possible to hide certian rows for easy viewing, like excel if possible"}
+};
+const ORDER=["APA30","AWV10","PWV5","PWV2","SRS1","EASY","PLP2"];
+const COI_DEATH=[[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.43,0.43,0.43,0.43],[0.46,0.46,0.46,0.46],[0.55,0.55,0.55,0.55],[0.63,0.63,0.63,0.63],[0.63,0.63,0.63,0.63],[0.63,0.63,0.63,0.63],[0.63,0.63,0.63,0.63],[0.63,0.63,0.63,0.63],[0.63,0.63,0.63,0.63],[0.88,0.63,0.68,0.63],[0.89,0.63,0.68,0.63],[0.9,0.63,0.68,0.63],[0.91,0.63,0.68,0.63],[0.92,0.63,0.68,0.63],[0.93,0.63,0.68,0.63],[0.94,0.63,0.68,0.63],[0.96,0.63,0.68,0.63],[0.97,0.63,0.68,0.63],[0.99,0.63,0.68,0.63],[1.0,0.63,0.68,0.63],[1.02,0.63,0.68,0.63],[1.06,0.63,0.68,0.63],[1.08,0.63,0.68,0.63],[1.09,0.63,0.68,0.63],[1.11,0.63,0.68,0.63],[1.13,0.63,0.68,0.63],[1.13,0.63,0.68,0.63],[1.27,0.7,0.74,0.64],[1.41,0.77,0.83,0.65],[1.59,0.86,0.93,0.72],[1.76,0.95,1.05,0.8],[1.97,1.05,1.18,0.89],[2.17,1.15,1.31,0.97],[2.37,1.25,1.45,1.06],[2.59,1.36,1.59,1.15],[2.78,1.45,1.71,1.24],[3.0,1.64,1.84,1.32],[3.2,1.85,1.99,1.42],[3.6,2.09,2.13,1.52],[4.01,2.33,2.35,1.68],[4.51,2.63,2.65,1.89],[5.06,2.96,2.99,2.13],[5.66,3.33,3.39,2.42],[6.47,3.84,4.07,2.91],[7.6,4.54,4.84,3.48],[8.87,5.34,5.75,4.14],[9.81,5.97,6.47,4.68],[10.77,6.63,7.21,5.24],[11.69,7.28,7.94,5.8],[12.62,7.95,8.71,6.4],[13.49,8.63,9.46,7.0],[14.43,9.37,10.26,7.66],[15.52,10.21,11.18,8.4],[16.75,11.17,12.14,9.19],[18.35,12.4,13.18,10.04],[21.12,13.71,14.35,11.01],[23.97,15.46,15.7,12.13],[26.65,17.09,17.19,13.39],[29.28,18.87,18.88,14.84],[31.8,20.82,20.77,16.49],[34.49,22.94,22.86,18.34],[37.37,25.27,25.15,20.38],[40.43,27.81,27.62,22.55],[43.68,30.58,30.24,24.89],[47.11,33.58,33.0,27.38],[50.75,36.86,35.89,30.03],[54.85,40.42,38.99,32.92],[59.23,44.3,42.35,36.08],[63.85,48.49,45.95,39.54],[68.75,53.04,49.83,43.32],[73.92,57.95,53.99,47.44],[79.37,63.26,58.47,51.93],[85.11,69.0,63.86,57.36],[91.11,75.17,70.74,64.28],[97.4,81.81,77.89,71.38],[103.93,88.94,85.98,79.5],[110.71,96.57,93.33,87.1],[119.29,106.13,101.51,95.61],[128.39,116.57,110.48,105.06],[140.41,129.28,121.48,116.64],[155.0,144.76,134.85,130.78],[166.14,157.44,145.99,142.54],[180.24,173.37,160.02,157.29],[196.98,192.38,176.72,174.89],[209.93,206.64,188.92,188.23],[224.77,222.99,203.52,203.52],[237.78,237.78,217.44,217.44],[257.33,257.33,235.76,235.76],[278.58,278.58,255.69,255.69],[299.59,299.59,275.48,275.48],[318.29,318.29,293.2,293.2]];
+const COI_TPD=[[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.07,0.07,0.06,0.06],[0.08,0.07,0.08,0.06],[0.09,0.07,0.08,0.06],[0.09,0.08,0.08,0.07],[0.1,0.08,0.09,0.07],[0.1,0.08,0.09,0.07],[0.1,0.08,0.09,0.08],[0.11,0.09,0.1,0.08],[0.11,0.09,0.1,0.08],[0.11,0.09,0.1,0.08],[0.12,0.1,0.11,0.09],[0.12,0.1,0.11,0.09],[0.12,0.1,0.11,0.09],[0.13,0.1,0.12,0.09],[0.13,0.11,0.12,0.1],[0.13,0.11,0.12,0.1],[0.14,0.11,0.13,0.1],[0.14,0.12,0.13,0.11],[0.15,0.12,0.14,0.11],[0.16,0.13,0.14,0.11],[0.16,0.13,0.15,0.12],[0.17,0.14,0.16,0.13],[0.18,0.15,0.17,0.13],[0.19,0.16,0.18,0.14],[0.21,0.17,0.19,0.15],[0.23,0.19,0.21,0.17],[0.25,0.2,0.23,0.18],[0.27,0.22,0.25,0.2],[0.3,0.25,0.27,0.22],[0.33,0.27,0.3,0.24],[0.37,0.3,0.33,0.27],[0.41,0.34,0.37,0.3],[0.46,0.37,0.42,0.33],[0.51,0.42,0.46,0.37],[0.57,0.47,0.52,0.42],[0.64,0.52,0.58,0.46],[0.71,0.58,0.65,0.52],[0.79,0.65,0.72,0.58],[0.88,0.72,0.8,0.64],[0.98,0.81,0.89,0.72],[1.1,0.9,1.0,0.8],[1.22,1.0,1.11,0.89],[1.35,1.11,1.23,0.98],[1.49,1.22,1.36,1.09],[1.66,1.36,1.51,1.21],[1.83,1.5,1.67,1.34],[2.03,1.66,1.85,1.48],[2.25,1.84,2.05,1.64],[2.49,2.04,2.27,1.82],[2.77,2.26,2.51,2.01],[3.06,2.51,2.78,2.23],[3.39,2.78,3.09,2.47],[3.76,3.08,3.42,2.74]];
+const COI_LCC=[[3.76,3.67,3.55,3.52],[3.33,3.25,3.16,3.13],[2.92,2.85,2.76,2.74],[2.54,2.48,2.41,2.39],[2.22,2.17,2.14,2.12],[1.96,1.91,1.93,1.91],[1.77,1.73,1.78,1.76],[1.65,1.61,1.67,1.65],[1.6,1.56,1.59,1.57],[1.61,1.57,1.52,1.51],[1.67,1.6,1.48,1.47],[1.76,1.73,1.46,1.45],[1.88,1.86,1.47,1.46],[2.04,2.03,1.51,1.5],[2.24,2.23,1.6,1.56],[2.53,2.34,1.73,1.64],[2.96,2.4,1.87,1.69],[3.31,2.47,2.03,1.75],[3.65,2.54,2.2,1.8],[3.95,2.6,2.5,1.83],[4.1,2.67,2.84,1.86],[4.17,2.73,3.15,1.89],[4.2,2.8,3.38,1.91],[4.21,2.87,3.55,1.93],[4.22,2.93,3.65,1.95],[4.25,3.0,3.74,1.97],[4.3,3.06,3.83,2.01],[4.38,3.13,3.96,2.08],[4.48,3.2,4.17,2.18],[4.6,3.26,4.46,2.33],[4.74,3.33,4.85,2.52],[4.91,3.39,5.33,2.76],[5.11,3.55,5.89,3.05],[5.34,3.7,6.52,3.39],[5.6,3.85,7.18,3.77],[5.9,4.01,7.86,4.18],[6.25,4.16,8.56,4.62],[6.64,4.31,9.27,5.07],[7.09,4.46,10.03,5.51],[7.57,4.76,10.91,5.93],[8.08,5.11,12.04,6.3],[8.2,5.55,12.55,6.75],[8.31,5.98,13.23,7.05],[8.43,6.42,13.57,7.35],[8.54,6.85,13.69,7.65],[9.3,7.4,14.63,7.94],[10.94,8.07,16.15,8.24],[13.19,8.82,18.04,9.39],[15.83,9.63,20.13,10.63],[18.69,10.5,22.3,11.88],[21.64,11.41,24.46,13.07],[24.59,12.36,26.53,14.15],[27.49,13.36,28.49,15.1],[30.3,14.43,30.3,15.9],[33.03,15.58,31.98,16.57],[35.68,16.82,33.53,17.12],[38.31,18.17,35.0,17.58],[40.95,19.66,36.41,17.98],[43.68,21.31,37.83,18.37],[46.56,23.13,39.31,18.8],[49.67,25.16,40.9,19.31],[53.09,27.41,42.68,19.97],[56.9,29.9,44.7,20.82],[61.18,32.65,47.04,21.92],[66.0,35.69,49.75,23.33],[71.44,39.01,52.89,25.08],[77.56,42.65,56.53,27.23],[84.43,46.61,60.7,29.82],[92.07,50.9,65.45,32.89],[100.55,55.53,70.82,36.48],[109.88,60.5,76.85,40.61],[120.08,65.82,83.56,45.3],[131.16,71.5,90.96,50.59],[143.11,77.52,99.08,56.47],[155.93,83.9,107.92,62.97],[169.58,90.64,117.48,70.09],[184.03,97.73,127.76,77.82],[199.23,105.17,138.76,86.18],[215.13,112.97,150.46,95.16],[231.67,121.13,162.86,104.76],[248.78,129.66,175.95,114.97],[266.4,138.56,189.73,125.79],[284.46,147.84,204.17,137.22],[302.87,157.53,219.3,149.28],[321.57,167.65,235.12,161.96],[340.5,178.22,251.64,175.28],[359.59,189.29,268.91,189.28],[378.8,200.89,286.95,203.99],[398.08,213.09,305.85,219.47],[417.43,225.95,325.69,235.77],[436.84,239.56,346.57,252.99],[456.34,253.99,368.63,271.22],[475.97,269.37,392.03,290.6],[495.82,285.82,416.98,311.29],[516.0,303.48,443.72,333.45],[536.68,322.52,472.53,357.32],[558.05,343.11,503.74,383.14],[580.37,365.46,537.72,411.19],[603.95,389.81,574.9,441.8],[629.15,416.42,615.79,475.35]];
+const COI_REL=[[0.76,0.73,0.71,0.71],[0.67,0.65,0.63,0.62],[0.59,0.57,0.55,0.54],[0.51,0.5,0.49,0.48],[0.44,0.43,0.42,0.42],[0.39,0.38,0.38,0.38],[0.35,0.34,0.35,0.35],[0.33,0.33,0.33,0.33],[0.32,0.31,0.31,0.31],[0.32,0.31,0.31,0.3],[0.33,0.32,0.3,0.29],[0.35,0.34,0.29,0.29],[0.38,0.37,0.29,0.29],[0.41,0.4,0.3,0.3],[0.45,0.44,0.32,0.32],[0.5,0.47,0.34,0.33],[0.59,0.49,0.37,0.34],[0.66,0.5,0.41,0.34],[0.73,0.5,0.44,0.36],[0.79,0.52,0.5,0.36],[0.82,0.53,0.57,0.37],[0.83,0.55,0.63,0.38],[0.84,0.56,0.68,0.38],[0.84,0.57,0.71,0.38],[0.85,0.59,0.73,0.38],[0.85,0.6,0.74,0.4],[0.87,0.62,0.76,0.41],[0.87,0.63,0.79,0.42],[0.89,0.64,0.83,0.44],[0.92,0.65,0.89,0.46],[0.95,0.66,0.96,0.5],[0.99,0.68,1.06,0.55],[1.02,0.71,1.18,0.61],[1.07,0.74,1.3,0.67],[1.12,0.77,1.44,0.75],[1.18,0.8,1.58,0.84],[1.25,0.83,1.71,0.92],[1.33,0.86,1.85,1.01],[1.41,0.9,2.01,1.1],[1.51,0.95,2.19,1.18],[1.62,1.03,2.41,1.26],[1.64,1.11,2.51,1.36],[1.67,1.2,2.64,1.41],[1.68,1.28,2.71,1.47],[1.71,1.37,2.74,1.53],[1.86,1.48,2.93,1.59],[2.19,1.61,3.23,1.65],[2.64,1.76,3.6,1.88],[3.17,1.93,4.02,2.13],[3.74,2.1,4.46,2.38],[4.33,2.28,4.89,2.62],[4.92,2.47,5.31,2.83],[5.5,2.68,5.69,3.02],[6.06,2.89,6.06,3.18],[6.6,3.11,6.39,3.32],[7.14,3.36,6.71,3.42],[7.66,3.64,7.0,3.51],[8.19,3.93,7.29,3.6],[8.74,4.26,7.57,3.67],[9.31,4.63,7.86,3.76],[9.94,5.03,8.18,3.87],[10.62,5.48,8.53,3.99],[11.38,5.98,8.94,4.17],[12.23,6.53,9.41,4.39],[13.2,7.13,9.95,4.66],[14.29,7.81,10.58,5.02],[15.52,8.53,11.3,5.45],[16.88,9.32,12.13,5.97],[18.42,10.18,13.09,6.58],[20.11,11.1,14.17,7.3],[21.97,12.1,15.37,8.12],[24.01,13.17,16.71,9.07],[26.23,14.29,18.19,10.11],[28.63,15.51,19.82,11.3],[31.19,16.78,21.58,12.59],[33.91,18.13,23.5,14.01],[36.8,19.54,25.55,15.57],[39.84,21.04,27.75,17.24],[43.02,22.6,30.1,19.03],[46.33,24.23,32.58,20.95],[49.76,25.93,35.19,22.99],[53.29,27.71,37.94,25.16],[56.89,29.57,40.84,27.45],[60.57,31.51,43.86,29.85],[64.31,33.53,47.02,32.39],[68.1,35.65,50.33,35.06],[71.92,37.85,53.78,37.86],[75.75,40.18,57.4,40.8],[79.62,42.62,61.17,43.89],[83.49,45.19,65.14,47.15],[87.37,47.91,69.31,50.59],[91.27,50.8,73.72,54.24],[95.2,53.88,78.41,58.12],[99.16,57.17,83.4,62.25],[103.2,60.7,88.75,66.7],[107.34,64.5,94.51,71.47],[111.61,68.62,100.74,76.62],[116.08,73.09,107.54,82.23],[120.79,77.96,114.98,88.36],[125.82,83.28,123.16,95.07]];
+
+/* ============================================================
+   ENGINE — a direct JS port of the spreadsheet formulas
+   ============================================================ */
+function specialRate(p,t){for(const [lo,hi,v] of p.special){if(t>=lo&&t<=hi)return v;}return 0;}
+
+/* Welcome bonus is banded on ANNUALISED REGULAR PREMIUM, per the product tables
+   pinned in each spreadsheet tab. Below the first band there is no bonus at all —
+   which is why the minimum premium and the bonus floor are different numbers on
+   some plans (e.g. PWV 5-Pay: min $18,000, bonus starts at $24,000). */
+function wbBandFor(p,premium){
+  for(const b of (p.wbBands||[])){
+    if(premium>=b.min && (b.max===Infinity||premium<=b.max)) return b;
+  }
+  return {min:Infinity,max:Infinity,rates:{}};
+}
+function wbTotal(band){return Object.values(band.rates).reduce((a,b)=>a+b,0);}
+function bandLabel(band){
+  if(band.min===Infinity)return "below the bonus floor";
+  if(band.max===Infinity||band.max==null)return money(band.min)+" and above";
+  return money(band.min)+" – "+money(band.max);
+}
+function nextBonusFloor(p,premium){
+  for(const b of (p.wbBands||[])){
+    if(b.min>premium&&Object.keys(b.rates).length) return b;
+  }
+  return null;
+}
+
+
+
+function project(key,o){
+  if(key==="PLP2") return projectPLP2(o);
+  const p=PLANS[key], topups=o.topups||{}, years=Math.max(1,Math.round(o.years||30));
+  /* Top-up premium charge: a fixed % of every top-up (regular or one-off) is
+     taken before the money buys into the plan. */
+  const topRate=Math.max(0,Math.min(.5,p.topupFee||0));
+  const regTopFreq=[1,2,4,12].includes(+o.regTopFreq)?+o.regTopFreq:12;
+  const regTopRaw=Math.max(0,+(o.regTopAmt||0));
+  const regTopMin=(p.regTop&&p.regTop[regTopFreq])||0;   // per-payment minimum for that frequency
+  const regTopAmt=regTopRaw>0?Math.max(regTopMin,regTopRaw):0;
+  const regTopYear=(o.regTopOn&&regTopAmt>0)?regTopAmt*regTopFreq:0;
+  const pay=Math.min(years,Math.max(1,Math.round(o.payYears||p.pay)));
+  const rate=o.rate;
+  const exact=(o.sheetExact===undefined?false:o.sheetExact);
+  /* A plan only pays distributions from the funds it actually offers; anything
+     else is ignored by the engine as well as hidden in the picker. */
+  const funds=allowedFunds(key);
+  const fundOk=!o.divFund||o.divFund==="none"||funds.indexOf(o.divFund)>=0;
+  const fundOn=!!(fundOk&&o.divFund&&o.divFund!=="none");
+  const divY=(fundOn?Math.max(0,(o.divYield===undefined?0:o.divYield)):0)/100;   // distribution rate = fund rate
+  /* The fund can be switched on in a chosen policy year. Before it, the plan runs
+     normally at its projected return and keeps its bonuses; from it, growth and
+     bonuses stop and the fund's distribution is the only return. */
+  const fundFrom=Math.max(1,Math.round(o.divFrom||1));
+  const divMode=o.divMode||"reinvest";                                 // reinvest | cash
+  /* The policy is modelled from January, so year 1 receives all four Ex-Dates. */
+  const startMonth=1;
+  /* Cash drawings can start in a chosen policy year and quarter, never before the
+     fund itself starts. Distributions before the draw date are reinvested into the
+     dividend account, so the money still earns the fund's return while it waits. */
+  const cashStart=Math.max(fundFrom,Math.round(o.divStartYear||1));
+  const drawQ=Math.max(1,Math.min(4,Math.round(o.divDrawQ||1)));
+  /* Withdrawals. A regular withdrawal is a FIXED yearly amount with a S$1,000
+     floor, taken at the end of each chosen policy year; one-off withdrawals are
+     keyed by year the same way. Nothing can take the policy value below zero —
+     a capped request is recorded as a shortfall instead. */
+  const wdAdhoc=o.wdAdhoc||{};
+  const regOn=!!o.wdRegOn;
+  const regAmtRaw=Math.max(0,+(o.wdRegAmt||0));
+  const regAmt=regAmtRaw>0?Math.max(1000,regAmtRaw):0;
+  const regFrom=Math.max(1,Math.round(o.wdRegFrom||1));
+  const regTo=Math.max(regFrom,Math.round(o.wdRegTo||years));
+  const rows=[]; let invested=0,av=0,net=0,divAcct=0,divCum=0,cashCum=0,reinvCum=0,wdCum=0,wdShortCum=0,topCum=0;
+  for(let t=1;t<=years;t++){
+    const b=t<=pay?o.premium:0;
+    const band=wbBandFor(p,o.premium);
+    const wb=(band.rates[t]||0)+(t===1?(o.promo||0):0);
+    const topAdhoc=+(topups[t]||0);
+    const top=topAdhoc+regTopYear;
+    const topCharge=top*topRate;
+    const topNet=top-topCharge;
+    topCum+=top;
+    /* Per-year fund switch: before the fund starts, normal growth and bonuses;
+       from the start year, the plan's return and its bonus credits are off and
+       the fund's distribution is the only source of value (the projected-return
+       margin over it is treated as neutral smoothing). */
+    const fundYear=fundOn&&t>=fundFrom;
+    const g=fundYear?0:rate;
+    const sp=fundYear?0:specialRate(p,t)*o.premium;
+    const inv=(!fundYear&&p.invYears[1]>=p.invYears[0]&&t>=p.invYears[0]&&t<=p.invYears[1])?p.invRate*o.premium:0;
+    const inflow=b*(1+wb)+topNet;
+    invested+=inflow;
+    const av0=invested+sp;
+    let charge=0,perfBonus=0,divBase=0;
+
+    if(key==="APA30"){
+      const base=(t===1)?(o.premium*(1+wb)+topNet):(exact?(b+topNet):inflow);
+      const u=t<=p.suppYears?p.supp:0;
+      /* The distribution is generated by the fund's return and PAID OUT of that
+         return — it never draws down the main account's own value. */
+      divBase=fundYear?(net+base+sp):0;
+      av=(av+base+sp)*(1+g);
+      charge=av*u;
+      net=(net+base+sp)*(1+g-u);
+    } else if(key==="AWV10"){
+      const base=(t===1)?(o.premium*(1+wb)+topNet):(exact?(b+topNet):inflow);
+      const u=t<=p.suppYears?p.supp:0;
+      perfBonus=(!fundYear&&t>=9)?p.perf*net:0;
+      divBase=fundYear?(net+base+inv+perfBonus):0;
+      av=(av+base+inv)*(1+g);
+      charge=av*u;
+      net=(net+base+inv+perfBonus)*(1+g-u);
+    } else if(key==="EASY"){
+      const fee=t===1?(o.easyPay==="cpf"?0:o.premium*p.entryFee):0;
+      divBase=fundYear?(av+b+topNet):0;
+      av=(t===1)?((o.premium-fee+topNet)*(1+g)-(exact?fee:0)):((av+b+topNet)*(1+g));
+      charge=fee; net=av;
+    } else {
+      // PWV family. The spreadsheet never grew this account at all — it only added
+      // premiums, bonuses and charges, so the assumed return had no effect. We grow
+      // it like the other plans; `exact` restores the sheet's no-growth behaviour.
+      const pre0=net+inflow;
+      const u=t<=p.suppYears?p.supp:0;
+      perfBonus=(!fundYear&&t>=9)?p.perf*net:0;
+      divBase=fundYear?(pre0+inv+perfBonus):0;
+      if(exact&&!fundYear){
+        charge=pre0*u;
+        net=pre0-charge+inv+perfBonus;
+      } else {
+        const gross=pre0*(1+g);
+        charge=gross*u;
+        net=gross-charge+inv+perfBonus;
+      }
+      av=net;
+    }
+    /* Dividends: the rate is a NOMINAL ANNUAL rate paid in four quarterly
+       distributions at the Mar / Jun / Sep / Dec Ex-Dates (year 1 only gets the
+       Ex-Dates from the policy start month onward). Reinvested amounts sit in
+       their own dividend account — no charges, compounding quarterly at the
+       fund's rate. Cash drawings can start in a chosen year and quarter: every
+       distribution before that point is reinvested instead. */
+    let dividend=0,divPaid=0,divReinvested=0;
+    if(fundYear){
+      /* Quarterly compounding calibrated so the EFFECTIVE annual rate is exactly
+         the stated yield: (1+r)^(1/4) - 1, not the nominal r/4 (which would turn
+         5% into 5.09% a year). */
+      const qn=Math.pow(1+divY,1/4)-1;
+      const perQ=Math.max(0,divBase)*(divY/4);
+      for(const q of activeQuarters(t,startMonth)){
+        dividend+=perQ;
+        divAcct=divAcct*(1+qn);
+        const toCash=divMode==="cash"&&(t>cashStart||(t===cashStart&&q>=drawQ));
+        if(toCash){ cashCum+=perQ; divPaid+=perQ; }
+        else { divAcct+=perQ; reinvCum+=perQ; divReinvested+=perQ; }
+      }
+    }
+    divCum+=dividend;
+    /* Withdrawals come out of the main account first, then the dividend account. */
+    const wdReq=(+(wdAdhoc[t]||0))+((regOn&&regAmt>0&&t>=regFrom&&t<=regTo)?regAmt:0);
+    const wd=Math.min(wdReq,Math.max(0,net)+Math.max(0,divAcct));
+    let take=wd;
+    const fromMain=Math.min(take,Math.max(0,net));
+    net-=fromMain; take-=fromMain;
+    if(take>0)divAcct=Math.max(0,divAcct-take);
+    av=Math.max(0,av-fromMain);
+    const wdShort=Math.max(0,wdReq-wd);
+    wdCum+=wd; wdShortCum+=wdShort;
+    const s=p.surrender[t]||0;
+    const total=Math.max(0,net)+Math.max(0,divAcct);
+    rows.push({year:t,age:(o.ageFrom||30)+t,premium:b,wb:wb,topup:top,special:sp,
+      invBonus:inv,perfBonus:perfBonus,invested:invested,av0:av0,beforeCharges:av+divAcct,
+      main:net,divAcct:divAcct,net:total,charge:charge,dividend:dividend,divCum:divCum,
+      topupCharge:topCharge,regTopup:regTopYear,
+      cashCum:cashCum,
+      divPaid:divPaid,divReinvested:divReinvested,
+      withdrawal:wd,wdShort:wdShort,withdrawnCum:wdCum,
+      total:total,surrender:s,cashout:total*(1-s)});
+  }
+  const last=rows[rows.length-1];
+  const premiums=rows.reduce((a,r)=>a+r.premium,0);
+  const charges=rows.reduce((a,r)=>a+r.charge,0);
+  const topupCharges=rows.reduce((a,r)=>a+r.topupCharge,0);
+  rows.forEach(r=>{r.cumPremiums=rows.slice(0,r.year).reduce((a,x)=>a+x.premium+(x.topup||0),0);});   // money in = premiums + top-ups
+  const breakEven=rows.find(r=>r.cashout>=r.cumPremiums&&r.cumPremiums>0);
+  return {rows,sum:{premiums,topups:topCum,charges,topupCharges,chargesPct:premiums?charges/premiums:0,
+    value:last.total,net:last.total,main:last.main,divAcct:last.divAcct,
+    dividends:divCum,cash:cashCum,reinvested:reinvCum,
+    withdrawn:wdCum,wdShort:wdShortCum,
+    profit:last.total+last.cashCum+wdCum-premiums-topCum,multiple:premiums?last.total/premiums:0,
+    breakEven:breakEven?breakEven.year:null,last}};
+}
+
+/* ---- AIA Pro Lifetime Protector (II): unit-linked, charged monthly ----
+   Premium less the year's premium charge buys units. Every month the policy value
+   is credited at the assumed return, then the $5 policy fee and the benefit charge
+   on the sum at risk are taken by cancelling units. Death benefit (Max) is the
+   higher of the Insured Amount and the policy value. */
+function projectPLP2(o){
+  const prem=Math.max(0,o.premium||0), years=Math.max(1,Math.round(o.years||30));
+  /* Top-up premium charge (5%) and the optional regular top-up, same rules as
+     the investment plans. */
+  const topRate=Math.max(0,Math.min(.5,PLANS.PLP2.topupFee||0));
+  const regTopFreq=[1,2,4,12].includes(+o.regTopFreq)?+o.regTopFreq:12;
+  const regTopRaw=Math.max(0,+(o.regTopAmt||0));
+  const regTopMin=(PLANS.PLP2.regTop&&PLANS.PLP2.regTop[regTopFreq])||0;
+  const regTopAmt=regTopRaw>0?Math.max(regTopMin,regTopRaw):0;
+  const regTopYear=(o.regTopOn&&regTopAmt>0)?regTopAmt*regTopFreq:0;
+  const insured=Math.max(0,o.insured||0), age0=o.ageFrom||30;
+  const sex=o.sex===1?1:0, smoker=!!o.smoker;
+  const col=sex===0?(smoker?0:1):(smoker?2:3);
+  const perYear=[1,2,4,12].includes(o.perYear)?o.perYear:1;
+  const amc=Math.max(0,(o.amc===undefined?0.015:o.amc));
+  const tpdCover=Math.max(0,o.tpdCover||0), lccCover=Math.max(0,o.lccCover||0), relCover=Math.max(0,o.relCover||0);
+  const premMonths=Math.round((o.premYears||years)*12);
+  const step=12/perYear, perPrem=prem/perYear;
+  const topups=o.topups||{}, wdAdhoc=o.wdAdhoc||{};
+  const regOn=!!o.wdRegOn;
+  const regAmtRaw=Math.max(0,+(o.wdRegAmt||0));
+  const regAmt=regAmtRaw>0?Math.max(1000,regAmtRaw):0;
+  const regFrom=Math.max(1,Math.round(o.wdRegFrom||1));
+  const regTo=Math.max(regFrom,Math.round(o.wdRegTo||years));
+  // premium charge bands, expressed in NUMBER OF REGULAR PREMIUMS paid
+  const bands=perYear===1?[[1,.80],[2,.55],[3,.50],[4,.08]]
+            :perYear===2?[[2,.80],[4,.55],[6,.50],[8,.08]]
+            :perYear===4?[[4,.80],[8,.55],[12,.50],[16,.08]]
+                        :[[12,.80],[24,.55],[36,.50],[48,.08]];
+  const chargeFor=n=>{for(const [upto,p] of bands){if(n<=upto)return p;}return 0;};
+  const f=(1+(o.rate||0)-amc)**(1/12);          // fund growth net of the management charge
+  let pv=0, paid=0, invested=0, rows=[];
+  let yPrem=0,yPc=0,yFee=0,yCoi=0,yTpd=0,yLcc=0,yRel=0,yTop=0,yTopCharge=0;
+  let wdCum=0,wdShortCum=0;
+  for(let m=1;m<=years*12;m++){
+    const y=Math.floor((m-1)/12)+1, age=age0+y-1;
+    if((m-1)%12===0){
+      if(m>1) push(y-1);
+      yPrem=0;yPc=0;yFee=0;yCoi=0;yTpd=0;yLcc=0;yRel=0;yTop=0;yTopCharge=0;   // reset the yearly buckets
+      /* Top-ups (one-off at the start of the chosen year, plus the regular one)
+         carry the plan's top-up premium charge. */
+      const topNow=+(topups[y]||0)+regTopYear;
+      if(topNow>0){ const tc=topNow*topRate; pv+=topNow-tc; yTop+=topNow; yTopCharge+=tc; }
+    }
+    let credit=0;
+    if(m<=premMonths && ((m-1)%step===0)){
+      paid++;
+      const pc=perPrem*chargeFor(paid);
+      credit=perPrem-pc; yPc+=pc; yPrem+=perPrem; invested+=perPrem;
+      if(paid>=10*perYear){ credit+=perPrem*0.02; }   // 2% special bonus from the 10th annual premium
+    }
+    pv = pv*f + credit;
+    pv -= 5; yFee+=5;                                   // $5/month policy fee
+    const sar=Math.max(0,insured-pv);
+    const disc=insured>=250000?0.92:(insured>=120000?0.95:1);
+    const y1=(y===1?0.5:1);                             // 50% reduction on all benefit charges in year 1
+    const cDeath=(COI_DEATH[Math.min(age,99)]||[0,0,0,0])[col]/1000/12*sar*disc*y1;
+    const cTpd=(tpdCover&&age<age0+44)?(COI_TPD[Math.min(age,69)]||[0,0,0,0])[col]/1000/12*Math.max(0,tpdCover-pv)*y1:0;
+    const cLcc=lccCover?(COI_LCC[Math.min(age,99)]||[0,0,0,0])[col]/1000/12*lccCover*y1:0;
+    const cRel=relCover?(COI_REL[Math.min(age,99)]||[0,0,0,0])[col]/1000/12*relCover*y1:0;
+    const tot=cDeath+cTpd+cLcc+cRel;
+    yCoi+=tot; yTpd+=cTpd; yLcc+=cLcc; yRel+=cRel;
+    pv=Math.max(0,pv-tot);
+    if(m===years*12) push(y);
+  }
+  function push(y){
+    const sf={1:0.75,2:0.50}[y]||0;
+    const riders=tpdCover+lccCover+relCover;
+    /* Withdrawals are taken at the end of the policy year they are set for. */
+    const req=(+(wdAdhoc[y]||0))+((regOn&&regAmt>0&&y>=regFrom&&y<=regTo)?regAmt:0);
+    const wd=Math.min(req,Math.max(0,pv));
+    pv=Math.max(0,pv-wd);
+    const short=Math.max(0,req-wd);
+    wdCum+=wd; wdShortCum+=short;
+    rows.push({year:y,age:age0+y,premium:Math.round(yPrem),wb:0,topup:yTop,special:0,
+      topupCharge:yTopCharge,regTopup:regTopYear,
+      invBonus:0,perfBonus:0,invested:invested,av0:invested,beforeCharges:pv,
+      net:pv,total:pv,charge:yPc+yFee+yCoi,premCharge:yPc,policyFee:yFee,
+      coi:yCoi,coiTpd:yTpd,coiLcc:yLcc,coiRel:yRel,
+      withdrawal:wd,wdShort:short,withdrawnCum:wdCum,
+      death:Math.max(insured,pv),dividend:0,divCum:0,cashCum:0,divPaid:0,divReinvested:0,
+      surrender:sf,cashout:pv*(1-sf),cumPremiums:invested});
+  }
+  const last=rows[rows.length-1]||{net:0,cashout:0,cumPremiums:0,death:0};
+  const premiums=rows.reduce((a,r)=>a+r.premium,0);
+  const topupTotal=rows.reduce((a,r)=>a+(r.topup||0),0);
+  const charges=rows.reduce((a,r)=>a+r.charge,0);
+  const topupCharges=rows.reduce((a,r)=>a+(r.topupCharge||0),0);
+  const be=rows.find(r=>r.cashout>=r.cumPremiums&&r.cumPremiums>0);
+  return {rows,sum:{premiums,topups:topupTotal,charges,topupCharges,chargesPct:premiums?charges/premiums:0,
+    value:last.net,net:last.net,dividends:0,cash:0,reinvested:0,
+    withdrawn:wdCum,wdShort:wdShortCum,
+    profit:last.net+wdCum-premiums-topupTotal,multiple:premiums?last.net/premiums:0,
+    breakEven:be?be.year:null,last}};
+}
+
+/* Quarterly distributions: Ex-Dates fall in Mar / Jun / Sep / Dec, so a policy
+   started part-way through the year receives fewer than four in year 1. */
+const EX_MONTHS=[3,6,9,12];
+function divFraction(t,startMonth){
+  if(t!==1) return 1;
+  return EX_MONTHS.filter(m=>m>=startMonth).length/4;
+}
+/* The four quarterly Ex-Dates inside a policy year. Year 1 only receives the
+   ones on/after the policy start month. */
+function activeQuarters(t,startMonth){
+  if(t!==1)return [1,2,3,4];
+  return [1,2,3,4].filter(q=>EX_MONTHS[q-1]>=startMonth);
+}
+const DIV_FUNDS={
+  none:{label:"No dividend fund",lo:0,hi:0,def:0,note:"Fund gains are not distributed — they stay as growth."},
+  adv :{label:"AIA Global Adventurous Income",lo:6,hi:7,def:7,
+        note:"Target yield 6–7% p.a., paid quarterly. Distributions may be paid out of capital."},
+  dyn :{label:"AIA Global Dynamic Income",lo:4,hi:5,def:5,
+        note:"Target yield 4–5% p.a., paid quarterly. Distributions may be paid out of capital."}
+};
+/* Which dividend funds a plan may hold. Plans without a `funds` list offer all.
+   APA 3.0 and Invest Easy are restricted to the Global Dynamic fund; the
+   protection ILP holds no dividend fund at all. */
+const FUNDS_ALL=["none","adv","dyn"];
+function allowedFunds(k){const p=PLANS[k];return (p&&p.funds)||FUNDS_ALL;}
+function enforceFund(k,cfg){
+  if(allowedFunds(k).indexOf(cfg.divFund)<0){cfg.divFund="none";cfg.divYield=0;}
+  return cfg;
+}
+
+/* ---------- sheet parity check (embedded expected values) ---------- */
+const EXPECTED={"APA30":[14365.8,27446.8,41064.12,55239.75,69996.57,85358.43,101350.13,117997.49,135327.38,153992.41,166959.8,180964.58,196089.75,212424.93,230066.92,249120.28,269697.9,291921.73,315923.47,341845.35,370229.77,400884.95,433992.55,469748.76,508365.46,550071.49,595114.01,643759.93,696297.53,753038.13],"AWV10":[12903.84,25999.61,39671.59,53945.14,68846.73,84403.98,100645.76,117602.17,123458.2,129590.23,140701.32,152737.3,165451.15,179223.31,194141.85,210302.22,227807.78,246770.5,267311.67,289562.7,313665.9,339775.45,368058.35,398695.53,431882.95,467832.88,506775.29,548959.27,594654.64,644153.69],"PWV5":[41702.64,82308.86,121858.15,157959.25,192760.72,185821.33,179131.77,180181.77,181952.49,183730.3,185515.22,186257.28,187002.31,187750.32,188501.32,189255.33,190012.35,190772.4,191535.49,192301.63,193070.84,193843.12,194618.49,195396.97,196178.56,196963.27,197751.12,198542.13,199336.3,200133.64],"PWV2":[136677.96,270732.24,262881.0,255257.46,247854.99,240667.19,233687.85,235067.85,237388.12,239717.67,242056.54,243024.77,243996.87,244972.85,245952.74,246936.56,247924.3,248916.0,249911.66,250911.31,251914.95,252922.61,253934.3,254950.04,255969.84,256993.72,258021.7,259053.78,260090.0,261130.36],"SRS1":[14565.0,14142.61,13732.48,13334.24,12947.54,12572.07,12207.48,12282.48,12406.61,12531.23,12656.36,12706.98,12757.81,12808.84,12860.08,12911.52,12963.16,13015.02,13067.08,13119.34,13171.82,13224.51,13277.41,13330.52,13383.84,13437.37,13491.12,13545.09,13599.27,13653.67],"EASY":[15569.28,16814.82,18160.01,19612.81,21181.83,22876.38,24706.49,26683.01,28817.65,31123.06,33612.91,36301.94,39206.1,42342.58,45729.99,49388.39,53339.46,57606.62,62215.15,67192.36,72567.75,78373.17,84643.02,91414.46,98727.62,106625.83,115155.89,124368.37,134317.83,145063.26]};
+
+function checkParity(){
+  let pass=0,total=0,bad=[];
+  for(const k of ORDER){
+    if(!EXPECTED[k]) continue;   // plan has no spreadsheet to reconcile against
+    const p=PLANS[k];
+    const {rows}=project(k,{premium:p.demo,rate:p.rate/100,years:30,payYears:p.pay,
+      topups:{},promo:0,divYield:0,divMode:"reinvest",
+      sheetExact:true,ageFrom:30});
+    const field=(k==="APA30"||k==="AWV10")?"net":"total";
+    rows.forEach((r,i)=>{
+      total++;
+      const e=EXPECTED[k][i];
+      if(Math.abs(r[field]-e)<0.02) pass++;
+      else if(bad.length<4) bad.push(`${k} yr${i+1}: sheet ${fmt(e)} vs app ${fmt(r[field])}`);
+    });
+  }
+  return {pass,total,bad};
+}
+
+/* ============================================================
+   FORMATTING
+   ============================================================ */
+const money=n=>{const v=Math.round(n);const s=Math.abs(v).toLocaleString("en-SG");
+  return (v<0?"−S$":"S$")+s;};
+const money2=n=>(n<0?"−S$":"S$")+Math.abs(n).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});
+const short=n=>{const a=Math.abs(n),s=n<0?"−":"";
+  if(a>=1e6){const v=a/1e6;return s+"S$"+(v>=10?v.toFixed(0):String(Math.round(v*100)/100))+"m";}
+  if(a>=1e3){const v=a/1e3;return s+"S$"+(v>=100?String(Math.round(v)):String(Math.round(v*10)/10))+"k";}
+  return s+"S$"+Math.round(a);};
+const pct=n=>(n*100).toFixed(n*100%1?1:0)+"%";
+function fmt(n){return n>=0?"S$"+n.toLocaleString("en-SG",{maximumFractionDigits:0}):"−S$"+Math.abs(n).toLocaleString("en-SG",{maximumFractionDigits:0});}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state={plan:"APA30",premium:12000,payYears:10,rate:8,ageFrom:30,ageTo:60,
+  promo:0,topups:{},exact:false,hidden:new Set(),hover:null,
+  divFund:"none",divYield:0,divMode:"reinvest",divFrom:1,divDrawQ:1,divStartYear:1,
+  easyPay:"cash",regTopOn:false,regTopAmt:0,regTopFreq:12,
+  insured:300000,sex:0,smoker:false,
+  perYear:1,amc:1.5,tpdCover:300000,lccCover:100000,relCover:100000,
+  wdAdhoc:{},wdRegOn:false,wdRegAmt:1000,wdRegFrom:11,wdRegTo:60,
+  configs:{},saved:{}};
+
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;};
+
+/* ============================================================
+   PER-PLAN CONFIGURATION
+   `state.configs[k]` holds each plan's own inputs. The flat values on
+   `state` are the working copy for the ACTIVE plan only — every renderer
+   keeps reading `state`, so nothing downstream needed changing.
+   `state.saved[k]` mirrors localStorage: only an explicit Save writes it,
+   so unsaved work never survives a reload by accident.
+   ============================================================ */
+const LS_KEY="ilp-studio:configs:v1";
+const CFG_KEYS=["premium","payYears","rate","ageFrom","ageTo","promo","topups","exact",
+  "divFund","divYield","divMode","divFrom","divDrawQ","divStartYear",
+  "easyPay","regTopOn","regTopAmt","regTopFreq","insured","sex","smoker","perYear","amc",
+  "tpdCover","lccCover","relCover",
+  "wdAdhoc","wdRegOn","wdRegAmt","wdRegFrom","wdRegTo"];
+const clampN=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const numOr=(v,fb)=>{const n=+v;return isFinite(n)?n:fb;};
+
+function normalizeTopups(t){
+  const o={};
+  if(t&&typeof t==="object")for(const y of Object.keys(t)){
+    const n=Math.round(+y),a=+(t[y]);
+    if(isFinite(n)&&n>=1&&n<=100&&isFinite(a)&&a>0)o[n]=a;
+  }
+  return o;
+}
+/* The factory state of a plan — what clicking its card used to load. */
+function demoConfig(k){
+  const p=PLANS[k];
+  const from=p.demoFrom||30,to=p.demoTo||60,horizon=Math.max(1,to-from);
+  return {premium:p.demo,payYears:p.pay,rate:p.rate,
+    ageFrom:from,ageTo:to,promo:0,topups:{},exact:false,
+    divFund:"none",divYield:0,divMode:"reinvest",divFrom:1,divDrawQ:1,divStartYear:1,
+    easyPay:"cash",regTopOn:false,regTopAmt:0,regTopFreq:12,
+    insured:p.demoInsured||300000,sex:0,smoker:false,perYear:p.demoPerYear||1,
+    amc:p.demoAmc||1.5,tpdCover:p.demoTpd||0,lccCover:p.demoLcc||0,relCover:p.demoRel||0,
+    wdAdhoc:{},wdRegOn:false,wdRegAmt:1000,
+    wdRegFrom:Math.max(1,Math.min(p.pay+1,horizon)),wdRegTo:horizon};
+}
+/* Coerce anything that came from storage (or a stale schema) into a valid config. */
+function cleanCfg(c,base){
+  const b=base||demoConfig("APA30"),d={};
+  d.premium=Math.max(0,numOr(c.premium,b.premium));
+  d.payYears=clampN(Math.round(numOr(c.payYears,b.payYears)),1,40);
+  d.rate=clampN(numOr(c.rate,b.rate),-5,20);
+  d.ageFrom=clampN(Math.round(numOr(c.ageFrom,b.ageFrom)),0,99);
+  d.ageTo=clampN(Math.round(numOr(c.ageTo,b.ageTo)),1,100);
+  if(d.ageTo<=d.ageFrom)d.ageTo=Math.min(100,d.ageFrom+1);
+  d.promo=clampN(numOr(c.promo,b.promo),0,1);
+  d.topups=normalizeTopups(c.topups!==undefined?c.topups:b.topups);
+  d.exact=!!(c.exact!==undefined?c.exact:b.exact);
+  d.divFund=["none","adv","dyn"].indexOf(c.divFund)>=0?c.divFund:b.divFund;
+  d.divYield=clampN(numOr(c.divYield,b.divYield),0,15);
+  d.divMode=c.divMode==="cash"?"cash":"reinvest";
+  d.divFrom=clampN(Math.round(numOr(c.divFrom,b.divFrom)),1,100);
+  d.divDrawQ=clampN(Math.round(numOr(c.divDrawQ,b.divDrawQ)),1,4);
+  /* Older saves used divDrawFrom for the cash-start year; migrate it. */
+  d.divStartYear=clampN(Math.round(numOr(c.divStartYear!==undefined?c.divStartYear:c.divDrawFrom,b.divStartYear)),1,100);
+  d.easyPay=c.easyPay==="cpf"?"cpf":"cash";
+  d.regTopOn=!!(c.regTopOn!==undefined?c.regTopOn:b.regTopOn);
+  d.regTopFreq=[1,2,4,12].indexOf(+c.regTopFreq)>=0?+c.regTopFreq:12;
+  d.regTopAmt=Math.max(0,numOr(c.regTopAmt,b.regTopAmt));
+  d.insured=Math.max(0,numOr(c.insured,b.insured));
+  d.sex=c.sex===1?1:0;
+  d.smoker=!!c.smoker;
+  d.perYear=[1,2,4,12].indexOf(+c.perYear)>=0?+c.perYear:1;
+  d.amc=clampN(numOr(c.amc,b.amc),0,3);
+  d.tpdCover=Math.max(0,numOr(c.tpdCover,b.tpdCover));
+  d.lccCover=Math.max(0,numOr(c.lccCover,b.lccCover));
+  d.relCover=Math.max(0,numOr(c.relCover,b.relCover));
+  d.wdAdhoc=normalizeTopups(c.wdAdhoc!==undefined?c.wdAdhoc:b.wdAdhoc);
+  d.wdRegOn=!!(c.wdRegOn!==undefined?c.wdRegOn:b.wdRegOn);
+  d.wdRegAmt=Math.max(0,numOr(c.wdRegAmt,b.wdRegAmt));
+  if(d.wdRegAmt>0&&d.wdRegAmt<1000)d.wdRegAmt=1000;   // S$1,000 a year minimum
+  d.wdRegFrom=clampN(Math.round(numOr(c.wdRegFrom,b.wdRegFrom)),1,100);
+  d.wdRegTo=clampN(Math.round(numOr(c.wdRegTo,b.wdRegTo)),1,100);
+  if(d.wdRegTo<d.wdRegFrom)d.wdRegTo=d.wdRegFrom;
+  return d;
+}
+function snapshotOf(c){const o={};CFG_KEYS.forEach(k=>{o[k]=(k==="topups"||k==="wdAdhoc")?normalizeTopups(c[k]):c[k];});return o;}
+function sameCfg(a,b){return JSON.stringify(snapshotOf(a))===JSON.stringify(snapshotOf(b));}
+
+function workingCfg(k){
+  if(k===state.plan)return snapshotOf(state);
+  return state.configs[k]?snapshotOf(state.configs[k]):demoConfig(k);
+}
+function isDirty(k){return !sameCfg(workingCfg(k),state.saved[k]||demoConfig(k));}
+function commitActive(){state.configs[state.plan]=snapshotOf(state);}
+function applyCfg(c){CFG_KEYS.forEach(k=>{state[k]=(k==="topups"||k==="wdAdhoc")?Object.assign({},c[k]||{}):c[k];});}
+
+function readSaved(){
+  const out={};
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(!raw)return out;
+    const o=JSON.parse(raw);
+    for(const k of ORDER){
+      if(o&&o[k]&&typeof o[k]==="object"){
+        const demo=demoConfig(k);
+        out[k]=enforceFund(k,cleanCfg(Object.assign({},demo,o[k]),demo));
+      }
+    }
+  }catch(e){console.warn("ILP Studio: saved settings could not be read — starting from demo values.",e);}
+  return out;
+}
+function writeSaved(){
+  try{
+    if(Object.keys(state.saved).length)localStorage.setItem(LS_KEY,JSON.stringify(state.saved));
+    else localStorage.removeItem(LS_KEY);
+    return true;
+  }catch(e){
+    console.warn("ILP Studio: this browser refused to store the settings.",e);
+    return false;
+  }
+}
+function loadPlan(k){
+  if(k===state.plan){render();return;}
+  commitActive();
+  state.plan=k;
+  if(!state.configs[k])state.configs[k]=state.saved[k]?Object.assign({},state.saved[k]):demoConfig(k);
+  applyCfg(state.configs[k]);
+  paintParity();
+  syncInputs();render();
+}
+function saveCurrent(){
+  const k=state.plan;
+  if(state.wdRegAmt>0&&state.wdRegAmt<1000)state.wdRegAmt=1000;   // enforce the floor before storing
+  state.saved[k]=snapshotOf(state);
+  state.configs[k]=snapshotOf(state);
+  const ok=writeSaved();
+  if(!ok&&$("#cfgHint"))$("#cfgHint").innerHTML='<b style="color:var(--down)">This browser refused to store the settings</b> — they are still kept while the page stays open.';
+  updateCfgUI();
+  renderCompare();   // the comparison table reads each plan's saved configuration
+}
+function resetOne(){
+  const k=state.plan;
+  if(!confirm(`Reset ${PLANS[k].name} (${PLANS[k].term}) to its demo values and clear its saved settings?`))return;
+  state.configs[k]=demoConfig(k);
+  delete state.saved[k];
+  applyCfg(state.configs[k]);
+  writeSaved();paintParity();syncInputs();render();
+}
+function resetAll(){
+  if(!confirm("Reset all seven plans to their demo values and clear every saved setting?"))return;
+  state.configs={};state.saved={};
+  ORDER.forEach(k=>{state.configs[k]=demoConfig(k);});
+  applyCfg(state.configs[state.plan]);
+  writeSaved();paintParity();syncInputs();render();
+}
+function updateCfgUI(){
+  const k=state.plan,dirty=isDirty(k),has=!!state.saved[k];
+  const pill=$("#savePill"),btn=$("#saveBtn"),hint=$("#cfgHint");
+  if(pill){
+    let cls="pill";if(dirty)cls+=" warn";else if(has)cls+=" ok";
+    pill.className=cls;
+    pill.textContent=dirty?"● unsaved":(has?"saved ✓":"defaults");
+    pill.title=dirty?"This plan has changes that are not saved in the browser yet."
+      :(has?"This plan's settings are saved in this browser and survive a reload."
+           :"This plan is showing its demo values; nothing saved yet.");
+  }
+  if(btn)btn.disabled=!dirty;
+  if(hint){
+    hint.innerHTML=dirty
+      ? "Settings are kept per plan while the page stays open — <b>Save</b> writes this plan to the browser."
+      : has ? "Saved in this browser — these settings come back when you reload the page."
+            : "Showing this plan's demo values. Changes are kept while the page is open.";
+  }
+  if($("#xwarn"))updateExportWarn();
+}
+
+/* ---------- plan rail ---------- */
+function renderRail(){
+  const r=$("#rail");r.innerHTML="";
+  ORDER.forEach(k=>{
+    const p=PLANS[k];
+    const b=el("button","pcard"+(k===state.plan?" on":""),
+      `<div class="nm"><span>${p.name}</span>${isDirty(k)?'<i class="dot" title="Unsaved changes on this plan"></i>':''}<small>${p.term}</small></div>
+       <div class="mt">Illustration ${short(p.demo)}/yr</div>
+       <div class="mn">${p.min?"Min "+short(p.min)+" · ":""}${p.pay} yr${p.pay>1?"s":""}</div>`);
+    b.onclick=()=>loadPlan(k);
+    r.appendChild(b);
+  });
+}
+
+/* ---------- inputs ---------- */
+function isProtection(){return !!PLANS[state.plan].protection;}
+
+/* The dividend picker only lists the funds this plan may hold — APA 3.0 and
+   Invest Easy offer Global Dynamic only; the protection ILP offers none. */
+function rebuildFundSelect(){
+  const sel=$("#divFund"),k=state.plan,funds=allowedFunds(k);
+  if(sel.dataset.funds!==funds.join("|")){
+    sel.innerHTML=funds.map(f=>`<option value="${f}">${DIV_FUNDS[f].label}</option>`).join("");
+    sel.dataset.funds=funds.join("|");
+  }
+  if(funds.indexOf(state.divFund)<0){state.divFund="none";state.divYield=0;}
+  sel.value=state.divFund;
+}
+
+function syncInputs(){
+  const p=PLANS[state.plan];
+  $("#premium").value=state.premium;
+  $("#premRange").value=Math.min(state.premium,200000);
+  $("#premRange").max=Math.max(200000,p.demo*2);
+  $("#payYears").value=state.payYears;
+  $("#rate").value=state.rate;
+  $("#rateRange").value=Math.max(0,Math.min(15,state.rate));
+  const fundOn=state.divFund!=="none";
+  $("#rate").disabled=fundOn;
+  $("#rateRange").disabled=fundOn;
+  $("#rateField").style.opacity=fundOn?".55":"";
+  $("#ageFrom").value=state.ageFrom;
+  $("#ageTo").value=state.ageTo;
+  $("#promo").value=(state.promo*100).toFixed(2).replace(/\.?0+$/,"");
+  $("#premNote").textContent="min "+short(p.min);
+  /* Invest Easy: cash/SRS vs CPF premium. CPF OA premiums carry no charges. */
+  const isEasy=state.plan==="EASY";
+  $("#easyPayField").style.display=isEasy?"":"none";
+  if(isEasy){
+    [...document.querySelectorAll("#easyPaySeg button")].forEach(b=>b.classList.toggle("on",b.dataset.pay===state.easyPay));
+    $("#easyPayHint").innerHTML=state.easyPay==="cpf"
+      ? "CPF OA premiums carry <b>no charges</b> — the 3% entry charge is waived. Top-ups stay cash/SRS and carry 3%."
+      : "Cash / SRS premium pays a one-time <b>3%</b> entry charge. Switch to CPF OA to remove it.";
+  }
+  /* Regular top-up — only the plans that offer one. */
+  const rp=p.regTop;
+  $("#regTopRow").style.display=rp?"":"none";
+  $("#regTopField").style.display=(rp&&state.regTopOn)?"":"none";
+  if(rp){
+    const fr=[1,2,4,12].includes(+state.regTopFreq)?+state.regTopFreq:12;
+    const min=rp[fr]||0,amt=state.regTopAmt||0;
+    $("#regTopTog").className="tog"+(state.regTopOn?" on":"");
+    $("#regTopAmt").value=state.regTopAmt||"";
+    $("#regTopFreq").value=String(fr);
+    $("#regTopHint").innerHTML=state.regTopOn
+      ? (amt>0&&amt<min
+          ? `<span class="hint warn">Minimum ${money(min)} per payment — ${money(min*fr)} a year.</span>`
+          : `${money(amt*fr)} a year · minimum ${money(min)} per payment at this frequency.`)
+      : `Minimum ${money(min)} per payment at this frequency.`;
+  }
+  $("#payNote").textContent=p.pay+" yr standard";
+  $("#rateNote").textContent=fundOn?"not used — fund replaces it":"";
+  $("#promoNote").textContent="";
+  rebuildFundSelect();
+  const fund=DIV_FUNDS[state.divFund];
+  $("#divYield").value=state.divYield;
+  $("#divFundNote").textContent=fund.lo?`${fund.lo}–${fund.hi}% p.a.`:"";
+  const off=state.divFund==="none";
+  $("#divYield").disabled=off;
+  /* Fund switch-on year and the combined dividends control: reinvest everything,
+     or take cash from a chosen year (the quarter refines the first payment).
+     Distributions before the draw date are reinvested either way. */
+  const yrs=Math.max(1,state.ageTo-state.ageFrom);
+  const fsel=$("#divFrom");
+  if(+(fsel.dataset.yrs||0)!==yrs){
+    fsel.innerHTML="";
+    for(let y=1;y<=yrs;y++){const o=document.createElement("option");o.value=String(y);o.textContent="year "+y;fsel.appendChild(o);}
+    fsel.dataset.yrs=String(yrs);
+  }
+  if(!(state.divFrom>=1))state.divFrom=1;
+  if(state.divFrom>yrs)state.divFrom=yrs;
+  fsel.value=String(state.divFrom);
+  const dsel=$("#divDraw"),sig=yrs+":"+(state.divFrom||1);
+  if(dsel.dataset.sig!==sig){
+    dsel.innerHTML="";
+    const ro=document.createElement("option");ro.value="reinvest";ro.textContent="Reinvest all distributions";dsel.appendChild(ro);
+    for(let y=(state.divFrom||1);y<=yrs;y++){
+      const o=document.createElement("option");o.value="cash:"+y;o.textContent="Take cash from year "+y;dsel.appendChild(o);
+    }
+    dsel.dataset.sig=sig;
+  }
+  if(state.divMode==="cash"&&state.divStartYear<(state.divFrom||1))state.divStartYear=state.divFrom||1;
+  if(state.divStartYear>yrs)state.divStartYear=yrs;
+  dsel.value=state.divMode==="cash"?"cash:"+state.divStartYear:"reinvest";
+  const qsel=$("#divDrawQ");
+  if(!qsel.options.length){
+    ["March","June","September","December"].forEach((m,i)=>{
+      const o=document.createElement("option");o.value=String(i+1);o.textContent=m+" · Q"+(i+1);qsel.appendChild(o);
+    });
+  }
+  qsel.value=String(clampN(Math.round(state.divDrawQ||1),1,4));
+  qsel.style.display=state.divMode==="cash"?"":"none";
+  $("#divFromRow").style.display=off?"none":"";
+  $("#drawRow").style.display=off?"none":"";
+  renderDivHint();
+  $("#exactTog").className="tog"+(state.exact?" on":"");
+  $("#wdRegTog").className="tog"+(state.wdRegOn?" on":"");
+  $("#wdRegField").style.display=state.wdRegOn?"":"none";
+  $("#wdRegAmt").value=state.wdRegAmt||1000;
+  $("#wdRegFrom").value=state.wdRegFrom;
+  $("#wdRegTo").value=state.wdRegTo;
+  $("#wdRegHint").innerHTML=(state.wdRegAmt>0&&state.wdRegAmt<1000)
+    ? '<span class="hint warn">Minimum S$1,000 a year.</span>'
+    : `Fixed amount each year from policy year ${state.wdRegFrom} to ${state.wdRegTo}, taken at the end of each of those years.`;
+  const prot=isProtection();
+  $("#protCard").style.display=prot?"":"none";
+  $("#bonusCard").style.display=prot?"none":"";
+  $("#promoField").style.display=prot?"none":"";
+  $("#topupField").style.display="";
+  $("#divField").style.display=prot?"none":"";
+  $("#exactRow").style.display=prot?"none":"";
+  $("#tuHint").innerHTML=prot
+    ? `Top-ups buy units at the start of the chosen policy year — they carry the <b>${pct(p.topupFee||0)}</b> top-up premium charge.`
+    : (p.topupFee
+        ? `Top-ups carry a <b>${pct(p.topupFee)}</b> premium charge — a ${money(10000)} top-up invests <b>${money(10000*(1-p.topupFee))}</b>.`
+        : "Top-ups land in the account immediately.");
+  if(prot){
+    $("#insured").value=state.insured;
+    $("#sex").value=String(state.sex);
+    $("#smokerTog").className="tog"+(state.smoker?" on":"");
+    $("#iaNote").textContent=state.premium?`≈ ${(state.insured/state.premium).toFixed(0)}× premium`:"";
+    $("#perYear").value=String(state.perYear);
+    $("#amc").value=state.amc;
+    $("#tpdCover").value=state.tpdCover;
+    $("#lccCover").value=state.lccCover;
+    $("#relCover").value=state.relCover;
+    $("#amcNote").textContent="";
+    $("#tpdNote").textContent=state.tpdCover?money(state.tpdCover):"excluded";
+    $("#lccNote").textContent=state.lccCover?money(state.lccCover):"excluded";
+    $("#relNote").textContent=state.relCover?money(state.relCover):"excluded";
+    $("#protHint").innerHTML=`<b>Year 1: 80% of the premium goes to charges, 20% buys units.</b>
+      From year 5 every dollar is invested, and from year 10 you get 102%.
+      Protection charges come out of the policy monthly, on the cover not yet funded by the policy value.`;
+  }
+  updateYearNote();
+  const below=state.premium<p.min;
+  if(isProtection()){
+    $("#premNote").textContent="no minimum stated";
+    $("#payNote").textContent="premium term";
+  }
+  const band=wbBandFor(p,state.premium);
+  const bandYrs=Object.keys(band.rates).sort((a,b)=>a-b);
+  const bandTxt=bandYrs.length
+    ? `Welcome bonus <b>${bandYrs.map(y=>pct(band.rates[y])).join(" / ")}</b> (${bandLabel(band)})`
+    : ((p.wbBands||[]).length
+        ? `<b style="color:var(--gold)">No welcome bonus</b> at this premium — it starts at ${money((p.wbBands.find(b=>Object.keys(b.rates).length)||{}).min||0)}`
+        : `No welcome bonus on this plan`);
+  if(isProtection()){
+    const mo=state.premium/12;
+    $("#premHint").innerHTML=`${money(mo)} a month · the year-1 premium charge is <b>80%</b>, falling to 0% from year 5`;
+  } else
+  $("#premHint").innerHTML=below
+    ? `<span class="hint warn">Below the plan minimum of ${money(p.min)} — the sheet would reject this.</span>`
+    : `${bandTxt}`;
+  renderTopups();renderWdAdhoc();
+}
+function quartersInYear1(){return 4;}   // January start — all four Ex-Dates
+function divPayments(){return 4;}
+function renderDivHint(lastRes,altRes){
+  const el2=$("#divHint"),fund=DIV_FUNDS[state.divFund];
+  if(state.divFund==="none"){
+    el2.innerHTML=`No dividend fund — the plan grows at the assumed return and there is no dividend account.`;
+    return;
+  }
+  const y=state.divYield/100,q=quartersInYear1();
+  const drawFrom=Math.max(state.divFrom||1,Math.round(state.divStartYear||1));
+  const drawQ=clampN(Math.round(state.divDrawQ||1),1,4);
+  const qname=["March","June","September","December"][drawQ-1];
+  let txt=`<b>${pct(y)} a year</b>, paid in <b>four distributions</b> at the Mar / Jun / Sep / Dec Ex-Dates.`
+    +`<br><b>With a fund selected every other return and bonus stops</b> — the fund's ${pct(y)} distribution is the only thing the policy earns. The difference between the projected return and the distribution is the <b>smoothing margin</b>; smoothing is assumed neutral, so the main account's value and the distribution amount stay level.`;
+  if((state.divFrom||1)>1)
+    txt+=` The fund is switched on in <b>year ${state.divFrom}</b> — before then the plan runs at its projected ${pct((state.rate||0)/100)} and keeps its bonuses.`;
+  if(state.divMode==="reinvest")
+    txt+=` All distributions are <b>reinvested from the fund's first year</b> into a separate <b>dividend account</b> with no charges, compounding quarterly at an effective ${pct(y)} a year.`;
+  else if(drawFrom===1&&drawQ===1)
+    txt+=` Taken as <b>cash from year 1, March</b> — every quarterly distribution leaves the policy, so no dividend account is created.`;
+  else
+    txt+=` Taken as <b>cash from year ${drawFrom}, ${qname}</b> — the distributions before then are <b>reinvested</b> into the dividend account, so the money still earns the fund's ${pct(y)} while it waits.`;
+  if(lastRes&&altRes&&state.divMode==="cash"&&drawFrom===1&&drawQ===1){
+    const diff=altRes.sum.value-lastRes.sum.value;   // alt.value - current.value
+    if(diff>1)
+      txt+=`<br>Leaving them to reinvest instead would be worth <b>${money(diff)}</b> more by age ${state.ageTo}.`;
+  }else if(lastRes&&altRes&&state.divMode==="reinvest"){
+    const diff=altRes.sum.value-lastRes.sum.value;
+    if(diff<-1)
+      txt+=`<br>Taking them as cash instead would leave <b>${money(-diff)}</b> less in the policy by age ${state.ageTo} — with <b>${money(altRes.sum.cash)}</b> in hand instead.`;
+  }
+  txt+=`<br>Distributions are declared at AIA's discretion and may be paid out of capital; neither capital nor dividends are guaranteed.`;
+  el2.innerHTML=txt;
+}
+
+function updateYearNote(){
+  const a=state.ageFrom,t=state.ageTo,yrs=t-a;
+  const bad=yrs<1;
+  $("#yearNote").innerHTML=bad
+    ? `<span class="hint warn">“to” must be later than “from” — set an age above ${a}.</span>`
+    : `${yrs} year${yrs===1?"":"s"} of projection · ${a} → ${t} · allowed up to age 100`;
+}
+
+function renderTopups(){
+  const box=$("#tuList");box.innerHTML="";
+  const ks=Object.keys(state.topups).map(Number).sort((a,b)=>a-b);
+  if(!ks.length){box.innerHTML='<span class="hint">No top-ups added.</span>';return;}
+  ks.forEach(y=>{
+    const c=el("span","chipx",`Yr ${y} · ${money(state.topups[y])} <button title="remove">×</button>`);
+    c.querySelector("button").onclick=()=>{delete state.topups[y];renderTopups();render();};
+    box.appendChild(c);
+  });
+}
+function renderWdAdhoc(){
+  const box=$("#wdList");box.innerHTML="";
+  const ks=Object.keys(state.wdAdhoc).map(Number).sort((a,b)=>a-b);
+  if(!ks.length){box.innerHTML='<span class="hint">No one-off withdrawals.</span>';return;}
+  ks.forEach(y=>{
+    const c=el("span","chipx",`Yr ${y} · ${money(state.wdAdhoc[y])} <button title="remove">×</button>`);
+    c.querySelector("button").onclick=()=>{delete state.wdAdhoc[y];renderWdAdhoc();render();};
+    box.appendChild(c);
+  });
+}
+
+/* A sticky sidebar taller than the viewport cannot be scrolled to, so it only
+   sticks when it fits; otherwise it scrolls with the page. */
+function fitSidebar(){
+  const side=document.querySelector(".side");
+  if(!side)return;
+  const fits=side.scrollHeight<=window.innerHeight-96;
+  side.classList.toggle("tall",!fits);
+}
+window.addEventListener("resize",fitSidebar);
+
+/* ---------- KPI strip ---------- */
+function renderKpis(res){
+  const p=PLANS[state.plan],s=res.sum;
+  const box=$("#kpis");box.innerHTML="";
+  const yrs=state.ageTo-state.ageFrom;
+  const cards=[
+    {k:"Value at age "+state.ageTo,v:money(s.value),hero:true,
+     s:`after all charges${state.divFund!=="none"&&state.divMode==="reinvest"?" incl. reinvested dividends":""}`},
+    {k:"Premiums paid",v:money(s.premiums),s:`${state.payYears} year${state.payYears>1?"s":""} × ${money(state.premium)}`},
+    {k:"Profit",v:money(s.profit),cls:s.profit>=0?"up":"down",
+      s:s.topups>0?`${s.multiple.toFixed(2)}× premiums · ${money(s.topups)} top-ups in`:`${s.multiple.toFixed(2)}× the premiums paid`},
+    {k:"Policy charges",v:money(s.charges),cls:"down",s:`${pct(s.chargesPct)} of premiums`},
+    {k:"Break-even",v:s.breakEven?("Year "+s.breakEven):"—",s:s.breakEven?("cashed in at age "+(state.ageFrom+s.breakEven)):"not within "+yrs+" yrs"},
+  ];
+  if(isProtection()){
+    cards.splice(2,0,
+      {k:"Death cover",v:money(state.insured),s:"pays the higher of this and the value"},
+      {k:"Protection cost",v:money(res.rows.reduce((a,x)=>a+x.coi,0)),cls:"down",
+       s:"benefit charges to date"});
+  }
+  if(state.divFund!=="none"&&!isProtection()){
+    cards.push({k:state.divMode==="cash"?"Dividends taken":"Dividends reinvested",
+      v:money(s.dividends),
+      s:state.divMode==="cash"
+        ? (s.reinvested>0?`${money(s.cash)} drawn · ${money(s.reinvested)} reinvested first`
+                         :`paid at the Mar / Jun / Sep / Dec Ex-Dates`)
+        : "left in — compounds quarterly"});
+  }
+  if(s.divAcct>0){
+    cards.push({k:"Dividend account",v:money(s.divAcct),
+      s:`no charges · earns ${pct(state.divYield/100)} p.a.`});
+  }
+  if(s.topupCharges>0){
+    cards.push({k:"Top-up charges",v:money(s.topupCharges),cls:"down",
+      s:`${pct(PLANS[state.plan].topupFee||0)} of top-ups taken as charges`});
+  }
+  if(s.withdrawn>0||s.wdShort>0){
+    cards.push({k:"Withdrawn",v:money(s.withdrawn),cls:"",
+      s:s.wdShort>0?`${money(s.wdShort)} requested but unavailable`
+                   :"taken out over the projection"});
+  }
+  cards.forEach(c=>{
+    const d=el("div","kpi"+(c.hero?" hero-k":""));
+    d.innerHTML=`<div class="k">${c.k}</div><div class="v ${c.cls||""}">${c.v}</div><div class="s">${c.s||""}</div>`;
+    box.appendChild(d);
+  });
+}
+
+/* ---------- chart ---------- */
+function renderChart(res){
+  const rows=res.rows,box=$("#chartbox"),key=state.plan;
+  const W=880,H=320,pad={l:56,r:14,t:14,b:26};
+  // headline series = exactly what the KPI reports
+  const mainKey="total";
+  const prot=isProtection();
+  const gross=prot?"death":((key==="APA30"||key==="AWV10")?"beforeCharges":null);
+  const fundOn=state.divFund!=="none"&&allowedFunds(key).indexOf(state.divFund)>=0;
+  const acct=(!prot&&(fundOn||key==="PWV5"||key==="PWV2"||key==="SRS1"))?"main":null;
+  /* Scale the y-axis to EVERY series the chart draws. "Before charges" sits well
+     above the after-charge value — sharply so once dividends are taken as cash —
+     and an unscaled series escapes the plot area. */
+  const plotted=["total","cumPremiums"];
+  if(gross)plotted.push(gross);
+  if(acct)plotted.push(acct);
+  const maxV=Math.max(...rows.map(r=>Math.max(...plotted.map(pk=>+r[pk]||0))),1);
+  const steps=4;
+  const niceStep=x=>{const mag=Math.pow(10,Math.floor(Math.log10(x)));const n=x/mag;
+    const cands=[1,1.25,1.5,2,2.5,3,4,5,6,8,10];
+    for(const c of cands){if(c>=n*0.999)return c*mag;}return 10*mag;};
+  let step=niceStep(maxV/steps);
+  while(step*steps<maxV*1.03) step=niceStep(step*1.15);
+  const yMax=step*steps;
+  const x=i=>pad.l+(W-pad.l-pad.r)*(rows.length===1?0:i/(rows.length-1));
+  const y=v=>pad.t+(H-pad.t-pad.b)*(1-v/yMax);
+  const line=k=>rows.map((r,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join(" ");
+  const area=line(mainKey)+` L${x(rows.length-1).toFixed(1)},${y(0).toFixed(1)} L${x(0).toFixed(1)},${y(0).toFixed(1)} Z`;
+  let grid="",labels="";
+  for(let i=0;i<=steps;i++){
+    const v=yMax*i/steps,yy=y(v);
+    grid+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1" opacity=".55"/>`;
+    labels+=`<text x="${pad.l-9}" y="${yy+3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${short(v)}</text>`;
+  }
+  const every=Math.max(1,Math.ceil(rows.length/9));
+  rows.forEach((r,i)=>{ if(i%every===0||i===rows.length-1){
+    labels+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">yr ${r.year}</text>`;}});
+  const last=rows[rows.length-1];
+  const dots=rows.length<=50?`<circle cx="${x(rows.length-1)}" cy="${y(last[mainKey])}" r="3.5" fill="var(--accent)"/>`:"";
+  box.innerHTML=`
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:320px" id="svg">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity=".33"/>
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${grid}${labels}
+    <path d="${area}" fill="url(#g1)"/>
+    ${gross?`<path d="${line(gross)}" fill="none" stroke="var(--gold)" stroke-width="1.3" opacity=".75" stroke-dasharray="4 3"/>`:""}
+    ${acct?`<path d="${line(acct)}" fill="none" stroke="var(--twin1)" stroke-width="1.4" opacity=".85"/>`:""}
+    <path d="${line("cumPremiums")}" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="2 3" opacity=".9"/>
+    <path d="${line(mainKey)}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+    ${dots}
+    <line id="xh" x1="0" x2="0" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--accent)" stroke-width="1" opacity="0"/>
+    <rect x="${pad.l}" y="${pad.t}" width="${W-pad.l-pad.r}" height="${H-pad.t-pad.b}" fill="transparent" id="hit"/>
+  </svg>
+  <div class="tip" id="tip"></div>`;
+  // legend follows the series actually drawn
+  const lg=[`<span><i style="background:var(--accent)"></i>${prot?"Policy value":"Value"}</span>`];
+  if(gross)lg.push(`<span><i style="background:var(--gold)"></i>${prot?"Death benefit":"Before charges"}</span>`);
+  if(acct)lg.push(`<span><i style="background:var(--twin1)"></i>Main account</span>`);
+  lg.push(`<span><i style="background:var(--muted)"></i>Money in (premiums)</span>`);
+  document.querySelector(".legend").innerHTML=lg.join("");
+
+  const svg=box.querySelector("#svg"),tip=box.querySelector("#tip"),xh=box.querySelector("#xh");
+  svg.addEventListener("mousemove",e=>{
+    const b=svg.getBoundingClientRect();
+    const px=(e.clientX-b.left)/b.width*W;
+    const i=Math.max(0,Math.min(rows.length-1,Math.round((px-pad.l)/((W-pad.l-pad.r)/Math.max(1,rows.length-1)))));
+    const r=rows[i];
+    xh.setAttribute("x1",x(i));xh.setAttribute("x2",x(i));xh.setAttribute("opacity",".5");
+    tip.innerHTML=`<b>Year ${r.year} · age ${r.age}</b>
+      <div class="r"><span>Value</span><span>${money(r.total)}</span></div>
+      ${r.withdrawal>0?`<div class="r"><span>Withdrawal</span><span>−${money(r.withdrawal)}</span></div>`:""}
+      ${r.divAcct>0?`<div class="r"><span>Main account</span><span>${money(r.main)}</span></div>
+      <div class="r"><span>Dividend acct</span><span>${money(r.divAcct)}</span></div>`:""}
+      ${r.divPaid>0?`<div class="r"><span>Paid out</span><span>${money(r.divPaid)}</span></div>`:""}
+      ${r.divReinvested>0?`<div class="r"><span>Reinvested</span><span>${money(r.divReinvested)}</span></div>`:""}
+      ${r.dividend>0?`<div class="r"><span>Div. this year</span><span>${money(r.dividend)}</span></div>
+      <div class="r"><span>Div. to date</span><span>${money(r.divCum)}</span></div>`:""}
+      <div class="r"><span>Money in</span><span>${money(r.cumPremiums)}</span></div>
+      <div class="r"><span>Charges</span><span>${money(r.charge)}</span></div>
+      <div class="r"><span>Cash out today</span><span>${money(r.cashout)}</span></div>`;
+    tip.style.left=(x(i)/W*b.width)+"px";
+    tip.style.top=(y(r.total)/H*b.height)+"px";
+    tip.style.opacity=1;
+  });
+  svg.addEventListener("mouseleave",()=>{tip.style.opacity=0;xh.setAttribute("opacity","0");});
+}
+
+/* ---------- bars ---------- */
+function renderBars(res){
+  const s=res.sum,p=PLANS[state.plan];
+  const items=[
+    {t:"Money in",v:s.premiums,c:"var(--muted)"},
+    {t:"Net value",v:s.net,c:"var(--accent)"},
+    {t:"Charges",v:s.charges,c:"var(--down)"},
+  ];
+  if(s.dividends>0)items.push({t:(s.cash>0&&s.reinvested>0)?"Dividends":(state.divMode==="cash"?"Dividends paid":"Dividends reinvested"),
+    v:s.dividends,c:"var(--twin1)"});
+  if(s.withdrawn>0)items.push({t:"Withdrawn",v:s.withdrawn,c:"var(--gold)"});
+  if(s.divAcct>0)items.push({t:"Dividend account",v:s.divAcct,c:"var(--twin1)"});
+  if(res.rows.some(r=>r.special>0))items.push({t:"Special bonuses",v:res.rows.reduce((a,r)=>a+r.special,0),c:"var(--gold)"});
+  if(res.rows.some(r=>r.invBonus>0))items.push({t:"Investment bonus",v:res.rows.reduce((a,r)=>a+r.invBonus,0),c:"var(--twin2)"});
+  if(res.rows.some(r=>r.perfBonus>0))items.push({t:"Performance bonus",v:res.rows.reduce((a,r)=>a+r.perfBonus,0),c:"var(--up)"});
+  const max=Math.max(...items.map(i=>i.v),1);
+  $("#bars").innerHTML=items.map(i=>`<div class="bar"><span class="bt">${i.t}</span>
+    <span class="track"><span class="fill" style="width:${Math.max(1.5,i.v/max*100)}%;background:${i.c}"></span></span>
+    <span class="bv">${money(i.v)}</span></div>`).join("");
+}
+
+/* ---------- table ---------- */
+const COLS=[
+  {id:"premium",label:"Premium",get:r=>r.premium?money(r.premium):"—"},
+  {id:"wb",label:"Bonus %",sav:1,get:r=>r.wb?(pct(r.wb)):"—"},
+  {id:"pcharge",label:"Premium chg",prot:1,get:r=>r.premCharge?"−"+money(r.premCharge):"—"},
+  {id:"coi",label:"Protection chg",prot:1,get:r=>r.coi?"−"+money(r.coi):"—"},
+  {id:"death",label:"Death benefit",prot:1,get:r=>r.death?money(r.death):"—"},
+  {id:"topup",label:"Top-up",get:r=>r.topup?money(r.topup):"—"},
+  {id:"topupchg",label:"Top-up chg",get:r=>r.topupCharge?"−"+money(r.topupCharge):"—"},
+  {id:"wd",label:"Withdrawal",get:r=>r.withdrawal?"−"+money(r.withdrawal):"—"},
+  {id:"wdcum",label:"Withdrawn to date",get:r=>r.withdrawnCum?money(r.withdrawnCum):"—"},
+  {id:"main",label:"Main acct",get:r=>money(r.main)},
+  {id:"divacct",label:"Dividend acct",get:r=>r.divAcct?money(r.divAcct):"—"},
+  {id:"invested",label:"Invested",get:r=>money(r.invested)},
+  {id:"bonus",label:"Bonus $",sav:1,get:r=>money(r.special+r.invBonus+r.perfBonus)},
+  {id:"av0",label:"Value @0%",sav:1,get:r=>money(r.av0)},
+  {id:"beforeCharges",label:"Before charges",get:r=>money(r.beforeCharges)},
+  {id:"charge",label:"Charge",get:r=>r.charge?"−"+money(r.charge):"—"},
+  {id:"net",label:"Net value",get:r=>money(r.net)},
+  {id:"div",label:"Dividend",sav:1,get:r=>r.dividend?money(r.dividend):"—"},
+  {id:"divcum",label:"Div. to date",sav:1,get:r=>r.divCum?money(r.divCum):"—"},
+  {id:"surr",label:"Surrender %",get:r=>r.surrender?pct(r.surrender):"—"},
+  {id:"cashout",label:"Cash out",get:r=>money(r.cashout)},
+];
+state.hidden=new Set(["wb","topup","topupchg","wd","wdcum","main","divacct","bonus","av0","beforeCharges"]);
+
+function usableCols(k){
+  const prot=!!PLANS[k].protection;
+  return COLS.filter(c=>!(c.prot&&!prot)&&!(c.sav&&prot));
+}
+
+function renderTable(res){
+  const chips=$("#colchips");chips.innerHTML="";
+  const usable=usableCols(state.plan);
+  usable.forEach(c=>{
+    const b=el("button","cc"+(!state.hidden.has(c.id)?" on":""),c.label);
+    b.onclick=()=>{state.hidden.has(c.id)?state.hidden.delete(c.id):state.hidden.add(c.id);renderTable(res);};
+    chips.appendChild(b);
+  });
+  const cols=usable.filter(c=>!state.hidden.has(c.id));
+  const lastBe=res.sum.breakEven;
+  let h="<thead><tr><th>Yr</th>"+cols.map(c=>`<th>${c.label}</th>`).join("")+"</tr></thead><tbody>";
+  res.rows.forEach(r=>{
+    const hl=(lastBe&&r.year===lastBe)?" class=\"hl\"":"";
+    h+=`<tr${hl}><td>${r.year}</td>`+cols.map(c=>{
+      let v=c.get(r),cls="";
+      if(c.id==="charge"&&r.charge)cls="neg";
+      if(c.id==="net")cls=r.net>=r.cumPremiums?"pos":"";
+      if(c.id==="cashout"&&r.surrender>0)cls="mut";
+      return `<td class="${cls}">${v}</td>`;}).join("")+"</tr>";
+  });
+  h+="</tbody>";
+  $("#tbl").innerHTML=h;
+}
+
+/* ---------- method ---------- */
+function topupText(cfg){
+  const parts=[];
+  const ks=Object.keys(cfg.topups||{}).map(Number).sort((a,b)=>a-b);
+  if(ks.length)parts.push(ks.map(y=>"yr "+y+": "+money(cfg.topups[y])).join(" · "));
+  if(cfg.regTopOn&&cfg.regTopAmt>0){
+    const fr={1:"a year",2:"every half-year",4:"a quarter",12:"a month"}[cfg.regTopFreq]||"a month";
+    parts.push(money(cfg.regTopAmt)+" "+fr+" (regular)");
+  }
+  return parts.length?parts.join(" · "):"none";
+}
+function withdrawalText(cfg){
+  const parts=[];
+  const ks=Object.keys(cfg.wdAdhoc||{}).map(Number).sort((a,b)=>a-b);
+  ks.forEach(y=>parts.push("one-off yr "+y+": "+money(cfg.wdAdhoc[y])));
+  if(cfg.wdRegOn&&cfg.wdRegAmt>0)
+    parts.push(money(Math.max(1000,cfg.wdRegAmt))+"/yr, policy years "+cfg.wdRegFrom+"–"+cfg.wdRegTo);
+  return parts.length?parts.join(" · "):"none";
+}
+function methodRows(key,cfg){
+  const p=PLANS[key],rows=[];
+  if(p.protection){
+    rows.push(["Structure","unit-linked — the premium less its charge buys units; every charge is taken by cancelling units"]);
+    rows.push(["Premium charge","<b>80% / 55% / 50% / 8% / 0%</b> of each regular premium in policy years 1 / 2 / 3 / 4 / 5+"]);
+    rows.push(["Special bonus","<b>2%</b> of regular premiums, paid as extra units from the 10th annual premium"]);
+    rows.push(["Platform fee","<b>S$5 a month</b> (platform fee), deducted by cancelling units"]);
+    rows.push(["Top-up charge",p.topupFee?`<b>${pct(p.topupFee)}</b> of every top-up, taken before it buys units`:"none"]);
+    rows.push(["Premium frequency",{1:"annual",2:"semi-annual",4:"quarterly",12:"monthly"}[cfg.perYear]+" — the charge bands are counted in premiums paid, so frequency does not change the total"]);
+    rows.push(["Protection charge","annual rate per S$1,000 of <b>sum at risk</b> by attained age (Appendix A), taken monthly; halved in year 1 and reduced 5% / 8% when cover is S$120,000 / S$250,000+"]);
+    if(cfg.tpdCover)rows.push(["TPD rider",`${money(cfg.tpdCover)} cover to age 70 — charged on the sum at risk`]);
+    if(cfg.lccCover)rows.push(["Lifetime Critical Cover",`${money(cfg.lccCover)} cover — charged on the full insured amount, to age 100`]);
+    if(cfg.relCover)rows.push(["Relapse Benefit",`${money(cfg.relCover)} — charged on the full insured amount`]);
+    rows.push(["Fund charge",`<b>${cfg.amc.toFixed(2)}% p.a.</b> annual management charge (inside the unit price)`]);
+    rows.push(["Surrender charge","<b>75%</b> year 1, <b>50%</b> year 2, nil from year 3"]);
+    rows.push(["Death benefit","Option <b>Max</b> — the higher of the Insured Amount and the policy value"]);
+    rows.push(["Maturity","policy value at age 100; no-lapse guarantee for the first 10 years while premiums are paid"]);
+    rows.push(["Reconciled","against AIA's own Policy Illustrations — within <b>0.5%</b> a year at a 4% return and <b>0.6%</b> at 8% over 40 years, with the TPD, Lifetime Critical Cover and Relapse riders in force"]);
+    rows.push(["Not modelled","Total Critical Accelerator charges, the PowerUp Dollar Vitality credit and premium holiday"]);
+    rows.push(["Top-ups",topupText(cfg)]);
+    rows.push(["Withdrawals",withdrawalText(cfg)+" — taken at the end of each policy year, capped at the value available"]);
+    return rows;
+  }
+  rows.push(["Premium term",`${p.pay} year${p.pay>1?"s":""} · minimum ${money(p.min)} per year`]);
+  const band=wbBandFor(p,cfg.premium);
+  const bandYears=Object.keys(band.rates).sort((a,b)=>a-b);
+  const wbsTxt=bandYears.length
+    ? bandYears.map(y=>`yr ${y}: ${pct(band.rates[y])}`).join(" · ")+`  —  band ${bandLabel(band)}`
+    : (p.wbBands&&p.wbBands.length?`none at ${money(cfg.premium)} — bonus starts at ${money(nextBonusFloor(p,cfg.premium)||0)}`:"none on this plan");
+  rows.push(["Welcome bonus",wbsTxt]);
+  if(p.special.length)rows.push(["Special bonus",p.special.filter(s=>s[2]>0).map(s=>`${pct(s[2])} of annual premium, years ${s[1]===999?"21+":s[0]+"–"+s[1]}`).join(" · ")]);
+  if(p.invRate)rows.push(["Investment bonus",`${pct(p.invRate)} of premium paid in years ${p.invYears[0]}–${p.invYears[1]}`]);
+  if(p.perf)rows.push(["Performance bonus",`${pct(p.perf)} p.a. of policy value from year 9`]);
+  rows.push(["Supplementary charge",p.supp?`${pct(p.supp)} p.a. on account value, years 1–${p.suppYears}`:"none (one-off 3% entry charge instead)"]);
+  const sur=Object.keys(p.surrender).sort((a,b)=>a-b);
+  rows.push(["Surrender charge",sur.length?sur.map(y=>`${pct(p.surrender[y])}`).join(" → ")+" (years 1 onward)":"none at any time"]);
+  const fund=DIV_FUNDS[cfg.divFund]||DIV_FUNDS.none;
+  rows.push(["Main account","premiums, bonuses and top-ups; every charge is taken from it"]);
+  if(cfg.divFund==="none"){
+    rows.push(["Dividends","no dividend fund — the plan grows at the assumed return; there is no dividend account"]);
+  }else{
+    rows.push(["Dividends",`${fund.label} · <b>${pct(cfg.divYield/100)} a year</b>, paid in four distributions at the Mar / Jun / Sep / Dec Ex-Dates from the fund's return — the main account is not drawn down by them. <b>Every other return and bonus stops while a fund is selected</b> — the entitlement is the fund's distribution.${(cfg.divFrom||1)>1?` The fund is switched on in <b>year ${cfg.divFrom}</b>; before then the plan runs at its projected return and keeps its bonuses.`:""}`]);
+    const sMargin=cfg.rate-cfg.divYield;
+    rows.push(["Smoothing",`projected return <b>${pct(cfg.rate/100)}</b> less the <b>${pct(cfg.divYield/100)}</b> distribution = <b>${pct(Math.max(0,sMargin)/100)}</b> a year of smoothing margin${sMargin<0?" — the distribution is above the projected return, so part of it may be paid out of capital":""}. Smoothing is assumed neutral: the margin absorbs the payouts, so the main account's value — and the distribution amount — stays level. Reinvested distributions grow at the fund's own rate.`]);
+    const dF=Math.max(cfg.divFrom||1,Math.round(cfg.divStartYear||1)),dQ=clampN(Math.round(cfg.divDrawQ||1),1,4);
+    const dQn=["March","June","September","December"][dQ-1];
+    rows.push(["Dividend account",cfg.divMode==="cash"
+      ? (dF===1&&dQ===1
+          ? "not created — distributions are taken as cash and leave the policy"
+          : `distributions before year ${dF}, ${dQn} are reinvested here (<b>no charges</b>, compounding quarterly at an effective ${pct(cfg.divYield/100)} a year), so they keep earning; from year ${dF}, ${dQn} they are taken as cash`)
+      : `holds the reinvested distributions, <b>no charges</b>, compounding quarterly at an effective ${pct(cfg.divYield/100)} a year`]);
+  }
+  if(Object.keys(cfg.topups||{}).length||cfg.regTopOn)rows.push(["Ad-hoc / regular top-ups",topupText(cfg)]);
+  if(p.topupFee)rows.push(["Top-up charge",`<b>${pct(p.topupFee)}</b> of every top-up (one-off or regular), taken before it buys into the plan`]);
+  if(key==="EASY")rows.push(["Entry charge",cfg.easyPay==="cpf"
+    ? "<b>none</b> — the premium is paid by CPF OA, which carries no charges"
+    : "<b>3%</b> of the first premium (cash/SRS); none when paid by CPF OA"]);
+  rows.push(["Withdrawals",withdrawalText(cfg)]);
+  return rows;
+}
+function renderMethod(){
+  const rows=methodRows(state.plan,state);
+  $("#method").innerHTML=rows.map(([k,v])=>`<div class="mrow"><span class="mk">${k}</span><span class="mv">${v}</span></div>`).join("");
+  $("#origNotes").textContent=PLANS[state.plan].notes;
+}
+
+/* ---------- welcome bonus tiers ---------- */
+const WB_IMG={APA30:"wb-APA30.png",AWV10:"wb-AWV10.png",PWV5:"wb-PWV5.png",PWV2:"wb-PWV2.png"};
+
+function renderBullets(){
+  const p=PLANS[state.plan],fundOn=state.divFund!=="none";
+  let html=(p.bullets||[])
+    .map(b=>`<div class="bul"><span class="bk">✓</span><span>${b}</span></div>`).join("");
+  if(fundOn)html+=`<div class="bul" style="opacity:.8"><span class="bk">✕</span><span>The plan's assumed return and its <b>special, investment and performance bonuses are switched off</b> while a dividend fund is selected — the fund's distribution replaces them (the welcome bonus still applies).</span></div>`;
+  $("#planBullets").innerHTML=html;
+}
+
+function renderBonus(){
+  const p=PLANS[state.plan],band=wbBandFor(p,state.premium);
+  const bands=p.wbBands||[];
+  const pill=$("#wbPill"),host=$("#wbTable"),next=$("#wbNext");
+  const active=Object.keys(band.rates).length>0;
+
+  if(!bands.length){
+    pill.textContent="not applicable";
+    host.innerHTML='<div class="hint">This plan has no welcome bonus — the premium buys units, nothing more.</div>';
+    next.innerHTML="";
+  } else {
+    const yrs=new Set();
+    bands.forEach(b=>Object.keys(b.rates).forEach(y=>yrs.add(+y)));
+    const years=[...yrs].sort((a,b)=>a-b);
+    pill.className="pill"+(active?" ok":" warn");
+    pill.textContent=active?`${pct(wbTotal(band))} over ${years.length} yr${years.length>1?"s":""} at ${money(state.premium)}`
+                          :`no bonus at ${money(state.premium)}`;
+    let html='<table class="wbtbl"><thead><tr><th>Annualised premium</th>'
+      +years.map(y=>`<th>Yr ${y}</th>`).join("")+'<th>Total</th></tr></thead><tbody>';
+    bands.forEach(b=>{
+      const isHit=(b===band), hasRates=Object.keys(b.rates).length>0;
+      html+=`<tr class="${isHit?"hit":(hasRates?"":"dim")}"><td>${bandLabel(b)}</td>`
+        +years.map(y=>`<td>${b.rates[y]?pct(b.rates[y]):"—"}</td>`).join("")
+        +`<td class="tot">${hasRates?pct(wbTotal(b)):"no bonus"}</td></tr>`;
+    });
+    html+="</tbody></table>";
+    host.innerHTML=html;
+    const nb=nextBonusFloor(p,state.premium);
+    if(nb){
+      const extra=nb.min-state.premium;
+      const gain=nb.min*(nb.rates[1]||0)-state.premium*(band.rates[1]||0);
+      next.innerHTML=`<div class="nexttier">Next tier: <b>${money(nb.min)}</b> of annual premium
+        (${money(extra)} more)${gain>0?` — welcome bonus rises to <b>${pct(wbTotal(nb))}</b> across ${Object.keys(nb.rates).length} year${Object.keys(nb.rates).length>1?"s":""}, <b>${money(gain)}</b> more in year 1 alone`:""}.</div>`;
+    } else if(active){
+      next.innerHTML=`<div class="nexttier">This premium is in the <b>top tier</b> — no higher welcome bonus is available.</div>`;
+    } else {
+      next.innerHTML=`<div class="nexttier">At ${money(state.premium)} there is <b>no welcome bonus</b>. It starts at <b>${money(bands.find(b=>Object.keys(b.rates).length)?.min||0)}</b> of annualised premium.</div>`;
+    }
+  }
+
+  // original product table image, if it ships alongside the page
+  const box=$("#wbImgBox"),img=$("#wbImg");
+  if(WB_IMG[state.plan]){
+    img.onerror=()=>{box.style.display="none";};
+    img.onload=()=>{box.style.display="";};
+    img.src=WB_IMG[state.plan];
+    box.style.display="";
+  } else {
+    box.style.display="none";
+  }
+}
+
+/* ---------- compare ---------- */
+function renderCompare(){
+  const rate=state.rate/100,years=Math.max(1,state.ageTo-state.ageFrom),ageFrom=state.ageFrom,ageTo=state.ageTo;
+  const head=`<thead><tr><th>Plan</th><th>Term</th><th>Illustration</th><th>Premiums in</th><th>Value at age ${ageTo}</th><th>Multiple</th><th>Charges</th></tr></thead>`;
+  let body="<tbody>";
+  /* Each row runs that plan's OWN saved configuration. The return rate and the
+     horizon stay shared, so the rows remain comparable; product inputs
+     (premium, term, top-ups, dividends, CPF mode, covers) come from the save. */
+  const data=ORDER.map(k=>{const p=PLANS[k];
+    const src=state.saved[k]||demoConfig(k);
+    const cfg=Object.assign({},src,{rate:state.rate,ageFrom,ageTo});
+    const r=project(k,cfgToOpts(cfg));
+    return {k,p,cfg,saved:!!state.saved[k],sum:r.sum};});
+  data.forEach(d=>{
+    const cur=d.k===state.plan;
+    const term=d.p.protection?"Protection ILP":`${d.cfg.payYears}-Pay${d.k==="SRS1"?" SRS":""}`;
+    body+=`<tr style="${cur?"background:color-mix(in srgb,var(--accent) 9%,transparent)":""}" title="${d.saved?"Uses this plan's saved configuration":"No saved configuration — illustration default"}">
+      <td>${d.p.name}${d.saved?"":""}</td><td class="mut">${term}</td>
+      <td>${money(d.cfg.premium)}</td><td>${money(d.sum.premiums)}</td>
+      <td>${money(d.sum.value)}</td>
+      <td class="${d.sum.multiple>=1?"pos":"down"}">${d.sum.multiple.toFixed(2)}×</td>
+      <td class="mut">${pct(d.sum.chargesPct)}</td></tr>`;
+  });
+  body+="</tbody>";
+  $("#cmp").innerHTML=head+body;
+  $("#cmpPill").textContent=`${pct(rate)} p.a. · ${years} years`;
+}
+
+/* ---------- footer ---------- */
+function renderFoot(){
+  const protBit=isProtection()?`
+  <b>Pro Lifetime Protector (II)</b> is modelled from AIA's Product Summary v2.0 (092024) and its charge
+  appendices, and reconciled against the insurer's own Policy Illustration: at a 4% assumed return the
+  projection lands within about half a percent of the illustrated surrender values, and within about 2%
+  at 8%, from year 1 to year 40. No personal data from that illustration is used or stored — only the
+  charge structure. Riders and the Vitality PowerUp Dollar are not modelled.`:"";
+  $("#foot").innerHTML=`
+  Rebuilt from the “Full ILP calculator” spreadsheet (six plan tabs) and validated against it: with
+  <b>sheet-exact</b> switched on, the engine reproduces all 180 yearly values to the cent — that is what the
+  badge at the top verifies.
+  <br><br>
+  <b>Three corrections, on by default:</b>
+  (1) the three <b>PWV tabs never applied the assumed return</b> — they only added premiums, bonuses and charges,
+  so the growth you saw came entirely from the dividend stream; the account now grows like the other plans;
+  (2) APA and AWV only route the welcome bonus into the account in year 1, though later years carry a bonus %;
+  (3) Invest Easy charges its 3% entry fee twice in year 1. Switch <b>sheet-exact</b> on to get the spreadsheet's
+  own numbers back, including its flat, un-banded welcome bonuses.
+  <br><br>
+  <b>Dividends</b> are modelled as four distributions a year generated on the <b>main account</b> (which holds the
+  premiums, bonuses and top-ups and pays every charge) — the AIA Global Adventurous Income (target 6–7% p.a.)
+  or Global Dynamic Income (4–5%), Ex-Dates in March, June, September and December. Choosing a fund is
+  <b>exclusive</b>: the plan's assumed return <b>and every plan bonus stop</b>, and the client is entitled to the
+  fund's distribution instead. The projected return less the distribution is the <b>smoothing margin</b>;
+  smoothing is assumed neutral, so the main account's value and the distribution amount stay level. <b>Reinvest</b>
+  moves each distribution into a separate <b>dividend account</b> that carries no charges and compounds at the
+  fund's own rate; <b>take cash</b> pays it out and no dividend account is created. The rate is an assumption you
+  set, not a promise: AIA declares each quarter, distributions may be paid out of capital, and neither capital nor
+  dividends are guaranteed. Use the fund's last four declared dividends for a more honest figure.
+  <br><br>
+  ${protBit}
+  <br><br>
+  Projections use a flat assumed return and each plan's charges as written. This is a reference illustration,
+  <b>not advice</b>, and not a forecast.`;
+  $("#assumpPill").textContent=state.divFund!=="none"
+    ? `fund ${pct(state.divYield/100)} p.a. · ${state.ageTo-state.ageFrom} yrs · age ${state.ageFrom}→${state.ageTo}`
+    : `${pct(state.rate/100)} p.a. · ${state.ageTo-state.ageFrom} yrs · age ${state.ageFrom}→${state.ageTo}`;
+}
+
+function paintParity(){
+  const pr=checkParity(),badge=$("#parity");
+  if(pr.pass===pr.total&&!pr.bad.length){
+    badge.className="pill ok";
+    badge.textContent=state.exact?`sheet parity ${pr.pass}/${pr.total} ✓`:`sheet-exact ${pr.pass}/${pr.total} ✓`;
+    badge.title=state.exact
+      ? "Sheet-exact mode is on — every figure matches the spreadsheet."
+      : "Verified with sheet-exact mode on; your current view applies the three documented corrections.";
+  } else {
+    badge.className="pill warn";
+    badge.textContent=`parity ${pr.pass}/${pr.total}`;
+    console.warn("Parity mismatches:",pr.bad);
+  }
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+/* Engine options from any config object — the live `state`, or a plan's
+   saved config for an export. One path, so exports cannot drift from what
+   the screen shows. */
+function cfgToOpts(c){
+  return {premium:c.premium,rate:c.rate/100,
+    years:Math.max(1,c.ageTo-c.ageFrom),payYears:c.payYears,
+    topups:c.topups,promo:c.promo,sheetExact:c.exact,ageFrom:c.ageFrom,
+    divFund:c.divFund,divYield:c.divYield,divMode:c.divMode,
+    divDrawQ:c.divDrawQ,divFrom:c.divFrom,divStartYear:c.divStartYear,
+    easyPay:c.easyPay,regTopOn:c.regTopOn,regTopAmt:c.regTopAmt,regTopFreq:c.regTopFreq,
+    insured:c.insured,sex:c.sex,smoker:c.smoker,
+    premYears:c.payYears,perYear:c.perYear,amc:c.amc/100,
+    tpdCover:c.tpdCover,lccCover:c.lccCover,relCover:c.relCover,
+    wdAdhoc:c.wdAdhoc,wdRegOn:c.wdRegOn,wdRegAmt:c.wdRegAmt,
+    wdRegFrom:c.wdRegFrom,wdRegTo:c.wdRegTo};
+}
+function projectOpts(over){
+  return Object.assign(cfgToOpts(state),over||{});
+}
+function render(){
+  const res=project(state.plan,projectOpts());
+  // same plan with the other dividend mode, to price the choice
+  let alt=null;
+  if(state.divFund!=="none"){
+    alt=project(state.plan,projectOpts({divMode:state.divMode==="cash"?"reinvest":"cash"}));
+  }
+  renderRail();renderKpis(res);renderChart(res);renderBars(res);
+  renderTable(res);renderMethod();renderBullets();renderBonus();renderCompare();renderFoot();
+  renderDivHint(res,alt);
+  const wdBox=$("#wdShort");
+  if(wdBox)wdBox.innerHTML=res.sum.wdShort>0
+    ? `<span class="hint warn">${money(res.sum.wdShort)} of requested withdrawals could not be taken — capped at the value available.</span>`
+    : "";
+  updateCfgUI();
+  fitSidebar();
+}
+
+/* ============================================================
+   EXPORT — print/PDF report and CSV, per selected plan.
+   Built from the plan's SAVED configuration (or its demo values when
+   nothing has been saved yet) — never from another plan's live screen.
+   ============================================================ */
+function exportCfg(k){
+  const demo=demoConfig(k);
+  return enforceFund(k,state.saved[k]?cleanCfg(state.saved[k],demo):demo);
+}
+function dateStamp(d){const t=d||new Date();
+  return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
+function slug(s){return String(s).replace(/[^A-Za-z0-9.]+/g,"-").replace(/^[.-]+|[.-]+$/g,"");}
+function csvName(k){const p=PLANS[k];return slug(p.name)+"-"+slug(p.term)+"_"+dateStamp()+".csv";}
+
+const CSV_BASE=[["year",r=>r.year],["age",r=>r.age],["premium_sgd",r=>r.premium],
+  ["welcome_bonus_pct",r=>r.wb*100],["topup_sgd",r=>r.topup],
+  ["topup_charge_sgd",r=>r.topupCharge||0],["regular_topup_sgd",r=>r.regTopup||0],
+  ["invested_sgd",r=>r.invested],["bonus_amount_sgd",r=>r.special+r.invBonus+r.perfBonus],
+  ["value_at_0pct_sgd",r=>r.av0],["before_charges_sgd",r=>r.beforeCharges],
+  ["charge_sgd",r=>r.charge],["net_value_sgd",r=>r.total],
+  ["main_account_sgd",r=>r.main],["dividend_account_sgd",r=>r.divAcct],
+  ["dividend_sgd",r=>r.dividend],["dividend_to_date_sgd",r=>r.divCum],
+  ["withdrawal_sgd",r=>r.withdrawal],["withdrawn_to_date_sgd",r=>r.withdrawnCum],
+  ["surrender_pct",r=>r.surrender*100],["cash_out_sgd",r=>r.cashout]];
+const CSV_PROT=[["premium_charge_sgd",r=>r.premCharge],["protection_charge_sgd",r=>r.coi],
+  ["death_benefit_sgd",r=>r.death]];
+
+/* Raw numbers only — no currency symbols, no thousands separators — so the file
+   opens cleanly in Excel/pandas. Percent columns are in percent points (5 = 5%). */
+function csvTable(k,cfg){
+  enforceFund(k,cfg);
+  const cols=CSV_BASE.concat(PLANS[k].protection?CSV_PROT:[]);
+  const res=project(k,cfgToOpts(cfg));
+  const num=v=>{
+    if(typeof v!=="number"||!isFinite(v))return "";
+    return Number.isInteger(v)?v:(Math.round(v*10000)/10000);
+  };
+  const lines=[cols.map(c=>c[0]).join(",")];
+  res.rows.forEach(r=>lines.push(cols.map(([,f])=>num(f(r))).join(",")));
+  return lines.join("\r\n")+"\r\n";
+}
+
+function reportModel(k,cfg){
+  enforceFund(k,cfg);
+  const p=PLANS[k],res=project(k,cfgToOpts(cfg)),s=res.sum,prot=!!p.protection;
+  const assumptions=[
+    ["Annual premium",money(cfg.premium)],
+    [prot?"Premium term":"Premiums paid for",cfg.payYears+" year"+(cfg.payYears>1?"s":"")],
+    ["Assumed return",cfg.divFund!=="none"?"not applied — the dividend fund replaces it":pct(cfg.rate/100)+" p.a."],
+    ["Age now → projected to",cfg.ageFrom+" → "+cfg.ageTo+"  ("+Math.max(1,cfg.ageTo-cfg.ageFrom)+" years)"]
+  ];
+  if(prot){
+    assumptions.push(["Insured amount",money(cfg.insured)]);
+    assumptions.push(["Life insured",(cfg.sex===1?"Female":"Male")+(cfg.smoker?", smoker":", non-smoker")]);
+    assumptions.push(["Premium frequency",{1:"Annual",2:"Semi-annual",4:"Quarterly",12:"Monthly"}[cfg.perYear]||"Annual"]);
+    assumptions.push(["Fund management charge",cfg.amc.toFixed(2)+"% p.a."]);
+    assumptions.push(["TPD / Critical / Relapse cover",
+      [cfg.tpdCover,cfg.lccCover,cfg.relCover].map(v=>v?money(v):"excluded").join(" · ")]);
+    assumptions.push(["Ad-hoc top-ups",topupText(cfg)]);
+  }else{
+    assumptions.push(["Extra welcome bonus",cfg.promo?pct(cfg.promo)+" of the year-1 premium":"none"]);
+    assumptions.push(["Ad-hoc top-ups",topupText(cfg)]);
+    assumptions.push(["Dividends",cfg.divFund==="none"
+      ? "no dividend fund — the plan grows at the assumed return; no dividend account"
+      : (DIV_FUNDS[cfg.divFund]||DIV_FUNDS.none).label+" · "+pct(cfg.divYield/100)+" a year, paid in four distributions (Mar / Jun / Sep / Dec) from the fund's return (the main account is not drawn down); every other return and bonus stops."+((cfg.divFrom||1)>1?" The fund is switched on in year "+cfg.divFrom+"; before then the plan runs at its projected return.":"")+" Smoothing margin: "+pct(Math.max(0,cfg.rate-cfg.divYield)/100)+" a year, assumed neutral so the account value and distribution amount stay level. "+(cfg.divMode==="cash"?(function(){const f=Math.max(cfg.divFrom||1,Math.round(cfg.divStartYear||1)),q=clampN(Math.round(cfg.divDrawQ||1),1,4);return f===1&&q===1?"Taken as cash from year 1, March — no dividend account.":"Cash from year "+f+", "+["March","June","September","December"][q-1]+" — the distributions before then are reinvested into a charge-free dividend account, so they keep earning the fund's rate.";})():"Reinvested from the fund's first year into a separate charge-free dividend account that compounds quarterly at the fund's rate.")]);
+  }
+  assumptions.push(["Top-up charge",p.topupFee?pct(p.topupFee)+" of every top-up (one-off and regular), taken before it is invested":"none"]);
+  if(k==="EASY")assumptions.push(["Premium paid by",cfg.easyPay==="cpf"?"CPF OA — no charges":"Cash / SRS — 3% entry charge on the first premium"]);
+  assumptions.push(["Withdrawals",withdrawalText(cfg)]);
+  assumptions.push(["Sheet-exact model",cfg.exact?"on — reproduces the spreadsheet to the cent":"off — the three documented corrections are applied"]);
+  const summary=[
+    ["Value at age "+cfg.ageTo,money(s.value)],
+    ["Premiums paid",money(s.premiums)],
+    ["Profit",money(s.profit)+"  ("+s.multiple.toFixed(2)+"× premiums"+(s.topups>0?" · "+money(s.topups)+" top-ups in":"")+")"],
+    ["Policy charges",money(s.charges)+"  ("+pct(s.chargesPct)+" of premiums)"],
+    ["Break-even",s.breakEven?("year "+s.breakEven+" · age "+(cfg.ageFrom+s.breakEven)):"not within the horizon"]
+  ];
+  if(s.topupCharges>0)summary.splice(4,0,["Top-up charges",money(s.topupCharges)]);
+  if(!prot&&cfg.divFund!=="none")
+    summary.push([(s.cash>0&&s.reinvested>0)?"Dividends":(cfg.divMode==="cash"?"Dividends taken":"Dividends reinvested"),money(s.dividends)]);
+  if(s.divAcct>0)summary.push(["Dividend account at age "+cfg.ageTo,money(s.divAcct)]);
+  if(prot){
+    summary.push(["Death cover",money(cfg.insured)+" (pays the higher of this and the policy value)"]);
+    summary.push(["Protection charges to date",money(res.rows.reduce((a,x)=>a+x.coi,0))]);
+  }
+  if(s.withdrawn>0||s.wdShort>0)
+    summary.push(["Total withdrawn",money(s.withdrawn)+(s.wdShort>0?"  ("+money(s.wdShort)+" requested but unavailable)":"")]);
+  return {k,p,cfg,res,sum:s,prot,assumptions,summary,
+    cols:usableCols(k),method:methodRows(k,cfg),
+    belowMin:!!(p.min>0&&cfg.premium<p.min)};
+}
+function reportHTML(m){
+  const p=m.p,cfg=m.cfg;
+  const dateStr=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+  const kv=rows=>`<div class="kv">`+rows.map(([k,v])=>`<div class="kvr"><span>${k}</span><b>${v}</b></div>`).join("")+`</div>`;
+  let h=`<section class="rep">`;
+  h+=`<h1>${p.name} · ${p.term}</h1>`;
+  h+=`<p class="rsub">ILP Studio policy projection — generated ${dateStr} · All figures in Singapore dollars (S$) · Reference only, not advice</p>`;
+  if(m.belowMin)h+=`<p class="warnline">⚠ The premium of ${money(cfg.premium)} is below this plan's minimum of ${money(p.min)} — the source spreadsheet would reject this configuration.</p>`;
+  h+=`<h2>Inputs &amp; assumptions</h2>`+kv(m.assumptions);
+  h+=`<h2>Summary</h2>`+kv(m.summary);
+  h+=`<h2>Year by year</h2><table><thead><tr><th>Yr</th>`+m.cols.map(c=>`<th>${c.label}</th>`).join("")+`</tr></thead><tbody>`;
+  m.res.rows.forEach(r=>{h+=`<tr><td>${r.year}</td>`+m.cols.map(c=>`<td>${c.get(r)}</td>`).join("")+`</tr>`;});
+  h+=`</tbody></table>`;
+  h+=`<h2>How this plan works</h2>`;
+  h+=m.method.map(([k,v])=>`<div class="mrow"><span class="mk">${k}</span><span class="mv">${v}</span></div>`).join("");
+  if((p.bullets||[]).length)h+=`<h2>Plan highlights</h2>`+p.bullets.map(b=>`<div class="bul"><span class="bk">✓</span><span>${b}</span></div>`).join("")
+    +(cfg.divFund!=="none"?`<div class="bul"><span class="bk">✕</span><span>The plan's assumed return and its special, investment and performance bonuses are switched off while a dividend fund is selected — the fund's distribution replaces them (the welcome bonus still applies).</span></div>`:"");
+  h+=`<p class="note">Projections use a flat assumed return and each plan's charges as written. `
+    +(cfg.exact?"Sheet-exact mode is ON — every yearly value reproduces the source spreadsheet to the cent."
+                :"Sheet-exact mode is OFF — the three documented corrections apply (PWV growth, APA/AWV year-1 bonuses, Invest Easy entry fee).")
+    +` ${m.prot?"Percentages are the client framing: 80% of the year-1 premium goes to charges and 20% buys units; 100% is invested from year 5 and 102% from year 10. ":""}`
+    +`Dividends are an assumption, not a promise — distributions may be paid out of capital and neither capital nor dividends are guaranteed. This is a reference illustration, not advice, and not a forecast.</p>`;
+  h+=`</section>`;
+  return h;
+}
+
+/* ---------- wiring ---------- */
+function bind(id,fn,parse=parseFloat){
+  const e=$(id);
+  e.addEventListener("input",()=>{fn(parse(e.value));render();});
+}
+bind("#premium",v=>{state.premium=Math.max(0,v||0);$("#premRange").value=Math.min(state.premium,+$("#premRange").max);syncInputs();});
+bind("#premRange",v=>{state.premium=v;syncInputs();});
+bind("#payYears",v=>{state.payYears=Math.max(1,Math.min(40,v||1));syncInputs();});
+bind("#rate",v=>{state.rate=Math.max(-5,Math.min(20,v));$("#rateRange").value=Math.max(0,Math.min(15,state.rate));syncInputs();});
+bind("#rateRange",v=>{state.rate=v;$("#rate").value=v;syncInputs();});
+/* Ages are typed, not steered: while the field is being edited the number is taken
+   as-is (no clamping between keystrokes, no writing the value back into the box —
+   which is what made "100" collapse to 31). Anything invalid is corrected on blur. */
+function wireAge(sel,key,min,max){
+  const box=$(sel);
+  box.addEventListener("input",()=>{
+    const raw=box.value.trim();
+    if(raw===""){updateYearNote();return;}          // let the field be empty mid-edit
+    const v=parseInt(raw,10);
+    if(!isFinite(v))return;
+    state[key]=Math.max(0,Math.min(max,v));
+    updateYearNote();
+    render();
+  });
+  box.addEventListener("blur",()=>{
+    let v=parseInt(box.value,10);
+    if(!isFinite(v))v=state[key];
+    state[key]=Math.max(min,Math.min(max,v));
+    if(state.ageTo<=state.ageFrom)state.ageTo=Math.min(100,state.ageFrom+1);
+    syncInputs();render();
+  });
+  box.addEventListener("keydown",e=>{if(e.key==="Enter")box.blur();});
+}
+wireAge("#ageFrom","ageFrom",0,99);
+wireAge("#ageTo","ageTo",1,100);
+bind("#promo",v=>{state.promo=Math.max(0,v||0)/100;syncInputs();});
+$("#tuAdd").onclick=()=>{
+  const y=Math.round(+$("#tuYear").value||0),a=+$("#tuAmt").value||0;
+  if(y<1||y>100||a<=0){$("#tuYear").focus();return;}
+  state.topups[y]=(state.topups[y]||0)+a;
+  $("#tuYear").value="";$("#tuAmt").value="";
+  renderTopups();render();
+};
+$("#wdAdd").onclick=()=>{
+  const y=Math.round(+$("#wdYear").value||0),a=+$("#wdAmt").value||0;
+  if(y<1||y>100||a<=0){$("#wdYear").focus();return;}
+  state.wdAdhoc[y]=(state.wdAdhoc[y]||0)+a;
+  $("#wdYear").value="";$("#wdAmt").value="";
+  renderWdAdhoc();render();
+};
+$("#wdRegTog").onclick=()=>{
+  state.wdRegOn=!state.wdRegOn;
+  if(state.wdRegOn&&(!state.wdRegAmt||state.wdRegAmt<1000))state.wdRegAmt=1000;
+  syncInputs();render();
+};
+$("#wdRegAmt").addEventListener("input",e=>{
+  const v=parseFloat(e.target.value);
+  state.wdRegAmt=isFinite(v)?Math.max(0,v):0;
+  $("#wdRegHint").innerHTML=(state.wdRegAmt>0&&state.wdRegAmt<1000)
+    ? '<span class="hint warn">Minimum S$1,000 a year — S$1,000 is what gets modelled.</span>'
+    : `Fixed amount each year from policy year ${state.wdRegFrom} to ${state.wdRegTo}, taken at the end of each of those years.`;
+  render();
+});
+$("#wdRegAmt").addEventListener("blur",()=>{
+  if(state.wdRegAmt>0&&state.wdRegAmt<1000)state.wdRegAmt=1000;
+  syncInputs();render();
+});
+$("#wdRegFrom").addEventListener("input",e=>{
+  const v=parseInt(e.target.value,10);
+  state.wdRegFrom=isFinite(v)?Math.max(1,Math.min(100,v)):1;
+  if(state.wdRegTo<state.wdRegFrom)state.wdRegTo=state.wdRegFrom;
+  render();
+});
+$("#wdRegTo").addEventListener("input",e=>{
+  const v=parseInt(e.target.value,10);
+  state.wdRegTo=isFinite(v)?Math.max(1,Math.min(100,v)):state.wdRegFrom;
+  if(state.wdRegTo<state.wdRegFrom)state.wdRegTo=state.wdRegFrom;
+  render();
+});
+$("#insured").addEventListener("input",e=>{
+  const v=parseFloat(e.target.value);state.insured=isFinite(v)?Math.max(0,v):0;
+  $("#iaNote").textContent=state.premium?`≈ ${(state.insured/state.premium).toFixed(0)}× premium`:"";
+  render();
+});
+$("#sex").addEventListener("change",e=>{state.sex=+e.target.value;render();});
+$("#perYear").addEventListener("change",e=>{state.perYear=+e.target.value;render();});
+$("#amc").addEventListener("input",e=>{const v=parseFloat(e.target.value);state.amc=isFinite(v)?Math.max(0,v):0;render();});
+$("#tpdCover").addEventListener("input",e=>{const v=parseFloat(e.target.value);state.tpdCover=isFinite(v)?Math.max(0,v):0;$("#tpdNote").textContent=state.tpdCover?money(state.tpdCover):"excluded";render();});
+$("#lccCover").addEventListener("input",e=>{const v=parseFloat(e.target.value);state.lccCover=isFinite(v)?Math.max(0,v):0;$("#lccNote").textContent=state.lccCover?money(state.lccCover):"excluded";render();});
+$("#relCover").addEventListener("input",e=>{const v=parseFloat(e.target.value);state.relCover=isFinite(v)?Math.max(0,v):0;$("#relNote").textContent=state.relCover?money(state.relCover):"excluded";render();});
+$("#smokerTog").onclick=()=>{state.smoker=!state.smoker;syncInputs();render();};
+
+$("#divFund").addEventListener("change",e=>{
+  state.divFund=e.target.value;
+  state.divYield=DIV_FUNDS[state.divFund].def;   // start at the fund's midpoint yield
+  syncInputs();render();
+});
+$("#divYield").addEventListener("input",e=>{
+  const v=parseFloat(e.target.value);state.divYield=isFinite(v)?Math.max(0,v):0;render();
+});
+$("#divFrom").addEventListener("change",e=>{
+  const v=parseInt(e.target.value,10);
+  state.divFrom=isFinite(v)?Math.max(1,v):1;
+  if(state.divMode==="cash"&&state.divStartYear<state.divFrom)state.divStartYear=state.divFrom;
+  syncInputs();render();
+});
+$("#divDraw").addEventListener("change",e=>{
+  const v=e.target.value;
+  if(v==="reinvest"){state.divMode="reinvest";}
+  else{
+    const y=parseInt(v.slice(5),10);
+    state.divMode="cash";
+    state.divStartYear=isFinite(y)?Math.max(state.divFrom||1,y):(state.divFrom||1);
+  }
+  syncInputs();render();
+});
+[...document.querySelectorAll("#easyPaySeg button")].forEach(b=>{
+  b.onclick=()=>{state.easyPay=b.dataset.pay;syncInputs();render();};
+});
+function clampRegTop(){
+  const p=PLANS[state.plan],fr=[1,2,4,12].includes(+state.regTopFreq)?+state.regTopFreq:12;
+  const min=(p.regTop&&p.regTop[fr])||0;
+  if(state.regTopAmt>0&&state.regTopAmt<min)state.regTopAmt=min;   // per-payment minimum
+  syncInputs();render();
+}
+$("#regTopTog").onclick=()=>{
+  state.regTopOn=!state.regTopOn;
+  const p=PLANS[state.plan],fr=[1,2,4,12].includes(+state.regTopFreq)?+state.regTopFreq:12;
+  const min=(p.regTop&&p.regTop[fr])||0;
+  if(state.regTopOn&&(!state.regTopAmt||state.regTopAmt<min))state.regTopAmt=min;
+  syncInputs();render();
+};
+$("#regTopAmt").addEventListener("input",e=>{
+  const v=parseFloat(e.target.value);state.regTopAmt=isFinite(v)?Math.max(0,v):0;render();
+});
+$("#regTopAmt").addEventListener("change",()=>clampRegTop());
+$("#regTopFreq").addEventListener("change",e=>{
+  state.regTopFreq=[1,2,4,12].includes(+e.target.value)?+e.target.value:12;
+  clampRegTop();
+});
+$("#divDrawQ").addEventListener("change",e=>{
+  const v=parseInt(e.target.value,10);
+  state.divDrawQ=isFinite(v)?clampN(v,1,4):1;render();
+});
+$("#exactTog").onclick=()=>{state.exact=!state.exact;syncInputs();paintParity();render();};
+$("#themeBtn").onclick=()=>{
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==="light"?"dark":"light";
+};
+
+/* ---------- save / reset / export wiring ---------- */
+$("#saveBtn").onclick=()=>saveCurrent();
+$("#resetOne").onclick=()=>resetOne();
+$("#defaultBtn").onclick=()=>resetAll();
+
+function selectedKeys(){
+  return ORDER.filter(k=>{const c=document.getElementById("ck-"+k);return !!(c&&c.checked);});
+}
+function renderExportList(){
+  const host=$("#xlist"),prev=new Set(selectedKeys());
+  host.innerHTML="";
+  ORDER.forEach(k=>{
+    const p=PLANS[k];
+    const lab=el("label","xrow");
+    const cb=document.createElement("input");
+    cb.type="checkbox";cb.id="ck-"+k;cb.checked=prev.has(k);
+    cb.addEventListener("change",updateExportWarn);
+    lab.appendChild(cb);
+    lab.appendChild(el("span","xn",p.name));
+    lab.appendChild(el("span","xt",p.term));
+    if(isDirty(k))lab.appendChild(el("span","xd","unsaved"));
+    host.appendChild(lab);
+  });
+  if(!host.querySelector("input:checked")){
+    const cur=document.getElementById("ck-"+state.plan);
+    if(cur)cur.checked=true;
+  }
+  updateExportWarn();
+}
+function updateExportWarn(){
+  const warn=$("#xwarn");if(!warn)return;
+  const keys=selectedKeys(),msgs=[];
+  if(!keys.length)msgs.push("Tick at least one plan to export.");
+  const uns=keys.filter(k=>isDirty(k));
+  if(uns.length)msgs.push("Unsaved changes on "+uns.map(k=>PLANS[k].name+" ("+PLANS[k].term+")").join(", ")
+    +" are not included — press Save first if you want them in the export.");
+  const below=keys.filter(k=>PLANS[k].min>0&&exportCfg(k).premium<PLANS[k].min);
+  if(below.length)msgs.push("Premium is below the plan minimum on "+below.map(k=>PLANS[k].name+" ("+PLANS[k].term+")").join(", ")
+    +" — the report will be flagged and the spreadsheet would reject it.");
+  warn.innerHTML=msgs.join("<br>");
+  warn.className="xwarn"+(msgs.length?" show":"");
+  $("#xPrint").disabled=!keys.length;
+  $("#xCsv").disabled=!keys.length;
+}
+function openExport(){
+  renderExportList();
+  $("#exportPanel").classList.add("open");
+  $("#exportBtn").setAttribute("aria-expanded","true");
+}
+function closeExport(){
+  const p=$("#exportPanel");
+  if(p)p.classList.remove("open");
+  const b=$("#exportBtn");
+  if(b)b.setAttribute("aria-expanded","false");
+}
+$("#exportBtn").addEventListener("click",e=>{
+  e.stopPropagation();
+  $("#exportPanel").classList.contains("open")?closeExport():openExport();
+});
+$("#exportPanel").addEventListener("click",e=>e.stopPropagation());
+document.addEventListener("click",e=>{
+  const p=$("#exportPanel");
+  if(p&&p.classList.contains("open")&&!p.contains(e.target))closeExport();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeExport();});
+$("#xAll").onclick=()=>{ORDER.forEach(k=>{const c=document.getElementById("ck-"+k);if(c)c.checked=true;});updateExportWarn();};
+$("#xNone").onclick=()=>{ORDER.forEach(k=>{const c=document.getElementById("ck-"+k);if(c)c.checked=false;});updateExportWarn();};
+
+function downloadFile(name,text){
+  const blob=new Blob([text],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;a.style.display="none";
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},1200);
+}
+/* PDF style: the page itself, or the light table report */
+let pdfStyle="page";
+const segBtns=[...document.querySelectorAll("#xseg button")];
+segBtns.forEach(b=>{
+  b.onclick=()=>{
+    pdfStyle=b.dataset.style;
+    segBtns.forEach(x=>x.classList.toggle("on",x===b));
+  };
+});
+
+let pvUid=0;
+function cloneForPrint(n){
+  if(!n)return null;
+  const c=n.cloneNode(true);
+  /* SVG defs are referenced by url(#id), so those ids must survive the clone —
+     give them unique names per section, then strip every other id so the
+     printout can never collide with the live page's own ids. */
+  const keep=new Set();
+  c.querySelectorAll("defs [id]").forEach(def=>{
+    const old=def.id,nw=old+"__pv"+(++pvUid);
+    keep.add(nw);
+    def.id=nw;
+    c.querySelectorAll("*").forEach(el=>{
+      for(const a of [...el.attributes]){
+        if(a.value.indexOf("url(#"+old+")")>=0)
+          el.setAttribute(a.name,a.value.split("url(#"+old+")").join("url(#"+nw+")"));
+      }
+    });
+  });
+  [c,...c.querySelectorAll("[id]")].forEach(x=>{
+    if(x&&x.removeAttribute&&!keep.has(x.id))x.removeAttribute("id");
+  });
+  return c;
+}
+function cardContaining(sel){
+  const n=document.querySelector(sel);
+  return n?n.closest(".card"):null;
+}
+/* Render one plan exactly as the app shows it, clone the result, then hand the
+   markup back. The live state is restored before this returns, so exporting
+   never disturbs the config the user is editing. */
+function pageViewBlock(k,cfg){
+  const prevPlan=state.plan,prev=snapshotOf(state);
+  try{
+    if(k!==state.plan){commitActive();state.plan=k;}
+    applyCfg(cfg);syncInputs();render();
+    const parts=[];
+    const add=node=>{const c=cloneForPrint(node);if(c)parts.push(c);};
+    add(document.querySelector("#kpis"));
+    add(cardContaining("#chartbox"));
+    add(cardContaining("#bars"));
+    add(cardContaining("#tbl"));
+    add(document.querySelector("#bonusCard"));
+    add(cardContaining("#planBullets"));
+    add(cardContaining("#method"));
+    const p=PLANS[k];
+    const dateStr=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+    const wrap=document.createElement("section");
+    wrap.className="rep-page";
+    wrap.innerHTML=`<div class="pv-head"><b>ILP Studio</b><span class="pv-sub">policy projection</span><span class="pv-plan">${p.name} · ${p.term}</span></div>
+      <div class="pv-meta">${pct(cfg.rate/100)} p.a. · ${Math.max(1,cfg.ageTo-cfg.ageFrom)} years · age ${cfg.ageFrom}→${cfg.ageTo} · S$ figures · generated ${dateStr} · reference only, not advice</div>`;
+    parts.forEach(c=>wrap.appendChild(c));
+    return wrap.outerHTML;
+  }finally{
+    state.plan=prevPlan;
+    applyCfg(prev);
+    syncInputs();render();
+  }
+}
+
+$("#xCsv").onclick=()=>{
+  const keys=selectedKeys();
+  if(!keys.length)return;
+  keys.forEach((k,i)=>setTimeout(()=>downloadFile(csvName(k),csvTable(k,exportCfg(k))),i*340));
+  closeExport();
+};
+$("#xPrint").onclick=()=>{
+  const keys=selectedKeys();
+  if(!keys.length)return;
+  const host=$("#printRoot");
+  host.innerHTML=pdfStyle==="page"
+    ? keys.map(k=>pageViewBlock(k,exportCfg(k))).join("")
+    : keys.map(k=>reportHTML(reportModel(k,exportCfg(k)))).join("");
+  const old=document.title;
+  document.title=(pdfStyle==="page"?"ILP Studio pages ":"ILP Studio report ")+dateStamp();
+  const restore=()=>{document.title=old;window.removeEventListener("afterprint",restore);};
+  window.addEventListener("afterprint",restore);
+  closeExport();
+  setTimeout(()=>window.print(),80);
+};
+
+/* ---------- boot ---------- */
+(function boot(){
+  state.saved=readSaved();
+  ORDER.forEach(k=>{state.configs[k]=state.saved[k]?Object.assign({},state.saved[k]):demoConfig(k);});
+  applyCfg(state.configs[state.plan]);
+  paintParity();
+  syncInputs();render();
+})();
+</script>
+</body>
+</html>
+
+<!-- build:1796630022 -->
